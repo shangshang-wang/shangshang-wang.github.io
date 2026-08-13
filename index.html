@@ -253,6 +253,14 @@
       .links a::after { inset: -12px -14px; }
     }
 
+    /* Phones in portrait — the three names on one row get cramped under
+       ~640px. Give "Upup" flex-basis:100% so it can never share a line with
+       the two names above it; the flex container wraps it onto its own row
+       and text-align re-centres the now full-width box. */
+    @media (max-width: 640px) and (orientation: portrait) {
+      .nm-u { flex-basis: 100%; text-align: center; }
+    }
+
     /* Short viewports — a phone in landscape is ~320-430px tall, which the
        full-scale layout overflows. Scale the whole stack down instead of
        letting the page scroll. */
@@ -262,7 +270,7 @@
       .shp    { width: 22px; height: 22px; }
       .nm-s   { font-size: .95rem; }
       .nm-a   { font-size: 1.3rem; }
-      .nm-u   { font-size: 2rem; }
+      .nm-u   { font-size: 2rem; flex-basis: auto; }
       .sig    { margin-top: .5rem; padding-top: .5rem; }
       .corner { margin-bottom: .5rem; }
       nav     { padding: .55rem 1rem; padding-bottom: calc(.55rem + env(safe-area-inset-bottom, 0px)); }
