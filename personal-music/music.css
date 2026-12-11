@@ -1,0 +1,483 @@
+/* ==========================================================================
+   Dedicated Music Listening Room
+   Extends ../styles/base.css & ../selfhood/envelope.css
+   ========================================================================== */
+
+.room-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+  user-select: none;
+}
+
+.back-marks {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.back-marks svg {
+  width: 9px;
+  height: 9px;
+  display: block;
+}
+
+/* ---------- Interactive Vinyl Shelf Stage ---------- */
+
+.music-deck-stage {
+  position: relative;
+  margin-top: 2rem;
+  height: 330px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+  overflow: hidden;
+  user-select: none;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.music-deck-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.music-deck {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.music-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 25;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--rule-strong);
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  color: var(--ink-soft);
+  font-size: 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.music-nav-btn:hover:not(:disabled) {
+  background: #ffffff;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.music-nav-btn:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.music-nav-btn.prev {
+  left: 0.4rem;
+}
+
+.music-nav-btn.next {
+  right: 0.4rem;
+}
+
+/* ---------- Vinyl Card & 3D Flippable Sleeve ---------- */
+
+.vinyl-card {
+  position: absolute;
+  width: 244px;
+  height: 244px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  perspective: 1400px;
+  transform-origin: center center;
+  transition:
+    transform 0.52s cubic-bezier(0.22, 0.85, 0.28, 1),
+    opacity 0.4s ease,
+    filter 0.4s ease;
+}
+
+.vinyl-card[data-offset="0"] {
+  z-index: 12;
+  opacity: 1;
+  transform: translateX(-24px) scale(1.04) rotate(0deg);
+}
+
+.vinyl-card[data-offset="-1"] {
+  z-index: 8;
+  opacity: 0.86;
+  transform: translateX(-180px) scale(0.84) rotate(-5deg);
+}
+
+.vinyl-card[data-offset="1"] {
+  z-index: 8;
+  opacity: 0.86;
+  transform: translateX(156px) scale(0.84) rotate(5deg);
+}
+
+.vinyl-card[data-offset="-2"] {
+  z-index: 5;
+  opacity: 0.42;
+  transform: translateX(-305px) scale(0.7) rotate(-9deg);
+}
+
+.vinyl-card[data-offset="2"] {
+  z-index: 5;
+  opacity: 0.42;
+  transform: translateX(282px) scale(0.7) rotate(9deg);
+}
+
+.vinyl-card[data-hidden="true"] {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.6);
+}
+
+/* Vinyl Disc (slides out & slowly spins when centered) */
+.vinyl-disc {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 224px;
+  height: 224px;
+  border-radius: 50%;
+  --label-color: hsl(from var(--disc-label, var(--accent)) var(--theme-hue) 55% l);
+  background:
+    radial-gradient(circle at center, var(--paper) 0 14%, var(--label-color) 14.5% 31%, transparent 31.8%),
+    repeating-radial-gradient(circle at center, var(--ink) 0 2px, var(--ink-soft) 3px, var(--ink) 4px);
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--ink) 25%, transparent);
+  transition: transform 0.55s cubic-bezier(0.22, 0.85, 0.28, 1), opacity 0.3s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.vinyl-disc::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--paper);
+  transform: translate(-50%, -50%);
+}
+
+.vinyl-card[data-offset="0"]:not(.is-flipped) .vinyl-disc {
+  transform: translateX(74px);
+  animation: discSpin 14s linear infinite;
+}
+
+.vinyl-card[data-offset="0"].is-flipped .vinyl-disc {
+  transform: translateX(12px);
+  opacity: 0.35;
+}
+
+@keyframes discSpin {
+  from { transform: translateX(74px) rotate(0deg); }
+  to   { transform: translateX(74px) rotate(360deg); }
+}
+
+/* 3D Flippable Sleeve */
+.vinyl-sleeve-flipper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vinyl-card.is-flipped .vinyl-sleeve-flipper {
+  transform: rotateY(180deg);
+}
+
+.sleeve-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 2px;
+  border: 1px solid rgba(26, 26, 26, 0.2);
+  box-shadow: 0 14px 32px color-mix(in srgb, var(--ink) 16%, transparent);
+}
+
+.sleeve-front {
+  background-color: var(--paper-deep);
+  background-color: hsl(from var(--cover-tint, var(--paper-deep)) var(--theme-hue) 24% l);
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.sleeve-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.24) 0%, transparent 45%, color-mix(in srgb, var(--ink) 8%, transparent) 100%);
+  pointer-events: none;
+}
+
+.sleeve-front-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(26, 26, 26, 0.68);
+}
+
+.sleeve-front-body {
+  position: relative;
+  z-index: 1;
+}
+
+.sleeve-front-title {
+  font-size: 1.24rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.sleeve-front-artist {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: rgba(26, 26, 26, 0.78);
+}
+
+.sleeve-front-label {
+  position: relative;
+  z-index: 1;
+  padding-top: 8px;
+  border-top: 1px solid rgba(26, 26, 26, 0.16);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(26, 26, 26, 0.6);
+}
+
+/* Back Cover Liner Notes & Tracklist */
+.sleeve-back {
+  transform: rotateY(180deg);
+  background: var(--paper-card);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--ink-soft);
+}
+
+.sleeve-back-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.sleeve-back-tracks {
+  margin: 8px 0;
+  padding-left: 16px;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  overflow: hidden;
+  max-height: 132px;
+}
+
+.sleeve-back-tracks li + li {
+  margin-top: 1px;
+}
+
+.sleeve-back-personnel {
+  padding-top: 6px;
+  border-top: 1px dashed var(--rule);
+  font-size: 0.68rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+/* ---------- Caption, Actions & Dots ---------- */
+
+.music-caption {
+  margin: 0.4rem auto 0;
+  max-width: 34rem;
+  text-align: center;
+}
+
+.music-caption-meta {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.music-caption-title {
+  margin-top: 0.35rem;
+  font-size: clamp(1.38rem, 3vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.music-caption-album {
+  margin-top: 0.25rem;
+  font-size: 0.96rem;
+  color: var(--muted);
+}
+
+.music-caption-note {
+  margin-top: 0.65rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+.music-actions {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem 1.4rem;
+}
+
+.music-action-btn {
+  appearance: none;
+  background: var(--paper-card);
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  padding: 0.42rem 0.95rem;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.music-action-btn:hover {
+  background: #ffffff;
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.music-action-btn.is-primary {
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  color: var(--ink);
+}
+
+.music-action-btn.is-primary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.music-hint {
+  margin-top: 0.8rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.music-dots {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.music-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--rule-strong);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.music-dot.is-active {
+  background: var(--accent);
+  transform: scale(1.3);
+}
+
+.music-counter {
+  margin-left: 0.6rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  color: var(--faint);
+}
+
+@media (max-width: 640px) {
+  .music-deck-stage {
+    height: 290px;
+  }
+
+  .vinyl-card {
+    width: 210px;
+    height: 210px;
+  }
+
+  .vinyl-disc {
+    width: 192px;
+    height: 192px;
+  }
+
+  .vinyl-card[data-offset="0"] {
+    transform: translateX(-14px) scale(1);
+  }
+
+  .vinyl-card[data-offset="-1"] {
+    transform: translateX(-130px) scale(0.78) rotate(-5deg);
+  }
+
+  .vinyl-card[data-offset="1"] {
+    transform: translateX(118px) scale(0.78) rotate(5deg);
+  }
+
+  .music-nav-btn.prev { left: 0; }
+  .music-nav-btn.next { right: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vinyl-card,
+  .vinyl-disc,
+  .vinyl-sleeve-flipper {
+    transition: none !important;
+    animation: none !important;
+  }
+}

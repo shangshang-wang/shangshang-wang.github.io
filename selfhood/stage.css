@@ -1,0 +1,933 @@
+/* ==========================================================================
+   Tactile Artifact Stage (5 Media Metaphors)
+   Pure CSS + lightweight 3D perspective deck
+   ========================================================================== */
+
+/* ---------- Filter Bar + Stage / Index Toggle ---------- */
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.75rem;
+  margin-bottom: 1.4rem;
+}
+
+.filter-row .filter-bar {
+  margin: 0;
+}
+
+.view-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.36);
+}
+
+.view-switch-btn {
+  appearance: none;
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.24rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.84rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+[data-desktop-preview] .view-switch-btn:hover {
+  color: var(--ink);
+}
+
+.view-switch-btn.is-active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------- Artifact Stage Container ---------- */
+
+.stage-wrap[hidden],
+.index-wrap[hidden] {
+  display: none;
+}
+
+.artifact-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 390px;
+  margin-top: 0.4rem;
+  padding: 1rem 0 0.5rem;
+  user-select: none;
+}
+
+.stage-deck {
+  position: relative;
+  width: 100%;
+  height: 355px;
+  touch-action: pan-y pinch-zoom;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.stage-item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+  color: inherit;
+  text-align: left;
+  transition:
+    transform 0.52s cubic-bezier(0.22, 0.8, 0.26, 1),
+    opacity 0.42s ease,
+    filter 0.42s ease;
+  will-change: transform, opacity;
+  outline: none;
+}
+
+.stage-item:focus-visible > .artifact {
+  outline: 2px solid var(--ink);
+  outline-offset: 6px;
+}
+
+.art-drawn-plate, .art-vinyl-sleeve, .art-game-art {
+  background-color: var(--paper-deep);
+  background-color: hsl(from var(--cover-tint, var(--paper-deep)) var(--theme-hue) 24% l);
+}
+
+/* Fanned Stack Offsets */
+.stage-item[data-offset="0"] {
+  z-index: 20;
+  opacity: 1;
+  transform: translate(-50%, -50%) translateZ(0) scale(1);
+  filter: none;
+}
+
+.stage-item[data-offset="0"].is-vinyl-centered {
+  transform: translate(calc(-50% - 34px), -50%) translateZ(0) scale(1);
+}
+
+.stage-item[data-offset="-1"] {
+  z-index: 15;
+  opacity: 0.9;
+  transform: translate(calc(-50% - 108px), calc(-50% + 4px)) scale(0.89) rotate(-4.5deg);
+  filter: saturate(0.88);
+}
+
+.stage-item[data-offset="1"] {
+  z-index: 15;
+  opacity: 0.9;
+  transform: translate(calc(-50% + 108px), calc(-50% + 4px)) scale(0.89) rotate(4.5deg);
+  filter: saturate(0.88);
+}
+
+.stage-item[data-offset="-2"] {
+  z-index: 10;
+  opacity: 0.68;
+  transform: translate(calc(-50% - 196px), calc(-50% + 12px)) scale(0.79) rotate(-8deg);
+  filter: saturate(0.76);
+}
+
+.stage-item[data-offset="2"] {
+  z-index: 10;
+  opacity: 0.68;
+  transform: translate(calc(-50% + 196px), calc(-50% + 12px)) scale(0.79) rotate(8deg);
+  filter: saturate(0.76);
+}
+
+.stage-item[data-offset="-3"] {
+  z-index: 5;
+  opacity: 0.4;
+  transform: translate(calc(-50% - 268px), calc(-50% + 20px)) scale(0.7) rotate(-11deg);
+  filter: saturate(0.65);
+}
+
+.stage-item[data-offset="3"] {
+  z-index: 5;
+  opacity: 0.4;
+  transform: translate(calc(-50% + 268px), calc(-50% + 20px)) scale(0.7) rotate(11deg);
+  filter: saturate(0.65);
+}
+
+.stage-item[data-hidden="true"] {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.62);
+}
+
+[data-desktop-preview] .stage-item:not([data-offset="0"]):hover {
+  opacity: 1;
+}
+
+/* Prev / Next Stage Controls */
+.stage-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 30;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+[data-desktop-preview] .stage-nav-btn:hover {
+  background: var(--paper-card);
+  border-color: var(--rule-strong);
+}
+
+.stage-nav-btn.prev { left: 0; }
+.stage-nav-btn.next { right: 0; }
+
+.stage-nav-btn:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+/* Stage Footer Caption & Dots */
+.stage-caption {
+  max-width: 32rem;
+  margin: 0.85rem auto 0;
+  text-align: center;
+}
+
+.stage-caption-meta {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.stage-caption-meta[hidden] {
+  display: none;
+}
+
+.stage-caption-title {
+  margin-top: 0.25rem;
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.stage-caption-creator {
+  margin-top: 0.15rem;
+  font-size: 0.98rem;
+  color: var(--muted);
+}
+
+.stage-caption-note {
+  position: relative;
+  margin-top: 0.6rem;
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
+/* The invisible full text keeps the hover target and controls from moving. */
+.note-full {
+  opacity: 0;
+}
+
+.note-typed {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.stage-dots {
+  margin-top: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.stage-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: var(--rule-strong);
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.stage-dot.is-active {
+  background: var(--ink);
+  transform: scale(1.35);
+}
+
+.stage-counter {
+  margin-left: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   1. CINEMA — Ticket Stub (Perforated Scalloped Edges + Tear Line)
+   ========================================================================== */
+
+.art-ticket {
+  position: relative;
+  width: 212px;
+  color: var(--paper);
+  filter: drop-shadow(0 8px 9px color-mix(in srgb, var(--ink) 17%, transparent));
+}
+
+.ticket-body,
+.ticket-stub {
+  position: relative;
+  z-index: 1;
+  background: var(--ink);
+}
+
+.ticket-body {
+  display: flex;
+  flex-direction: column;
+  height: 15.4rem;
+  padding: 18px 14px 5px;
+  mask: radial-gradient(circle at 9px 0, transparent 4px, #000 4.8px) top / 18px 100% repeat-x;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3px), 89% 100%, 72% calc(100% - 2px), 60% 100%, 42% calc(100% - 3px), 23% 100%, 10% calc(100% - 2px), 0 100%);
+}
+
+.ticket-stub {
+  margin-top: -3px;
+  padding: 12px 14px 16px;
+  transform-origin: 12% 0;
+  transition: transform 170ms ease-out;
+  mask: radial-gradient(circle at 9px 100%, transparent 4px, #000 4.8px) bottom / 18px 100% repeat-x;
+  clip-path: polygon(0 3px, 10% 1px, 23% 3px, 42% 0, 60% 3px, 72% 1px, 89% 3px, 100% 0, 100% 100%, 0 100%);
+}
+
+.ticket-stub::before {
+  content: "";
+  position: absolute;
+  inset: 3px 0 auto;
+  border-top: 1px dashed color-mix(in srgb, var(--paper) 46%, transparent);
+}
+
+.ticket-slot {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 270ms cubic-bezier(.2,.7,.25,1);
+}
+
+.ticket-mouth {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ticket-slip {
+  margin-inline: 9px;
+  padding: 13px 12px 14px;
+  background: linear-gradient(to bottom, #d9cfbf, #f6f1e7 10px, #f2ecdf 92%, #e3d9ca);
+  color: #342c2a;
+  font: .91rem/1.32 Georgia, serif;
+  transform: translateY(-100%);
+  transition: transform 270ms ease-out;
+}
+
+.review-credit {
+  display: block;
+  margin-top: .45rem;
+  font: .7rem/1.35 ui-monospace, monospace;
+}
+
+.cinema-reader-review {
+  margin: 1.1rem 0 0;
+  border-inline-start: 2px solid var(--accent);
+  padding-inline-start: .9rem;
+  color: var(--ink-soft);
+  font: 1rem/1.48 "Cinema Courier", "Courier New", monospace;
+}
+
+.stage-panel:is([data-facet="Self"], [data-facet="Cinema"]) .artifact-stage {
+  min-height: 0;
+  margin-top: 0;
+  padding-block: .5rem;
+}
+
+/* The visible cards share one grid cell and one center throughout a switch. */
+.stage-panel:is([data-facet="Self"], [data-facet="Cinema"]) .stage-deck {
+  display: grid;
+  place-items: center;
+  height: auto;
+}
+
+.stage-panel:is([data-facet="Self"], [data-facet="Cinema"]) .stage-item:is([data-offset="-1"], [data-offset="0"], [data-offset="1"]) {
+  grid-area: 1 / 1;
+  position: relative;
+  inset: auto;
+}
+
+.stage-panel:is([data-facet="Self"], [data-facet="Cinema"]) .stage-item[data-offset="0"] {
+  transform: none;
+}
+
+.stage-panel[data-facet="Cinema"] {
+  --stub-spread: clamp(20px, 4vw, 32px);
+  /* Extra resting offset is outside the card’s transform transition. */
+  --stub-rest-offset: clamp(12px, 2vw, 24px);
+}
+
+.stage-panel[data-facet="Cinema"] .stage-item[data-offset="-1"] {
+  translate: calc(-1 * var(--stub-rest-offset));
+  transform: translateX(calc(-1 * var(--stub-spread))) scale(.97) rotate(-1.5deg);
+}
+
+.stage-panel[data-facet="Cinema"] .stage-item[data-offset="1"] {
+  translate: var(--stub-rest-offset);
+  transform: translateX(var(--stub-spread)) scale(.97) rotate(1.5deg);
+}
+
+@media (max-width: 720px) {
+  .stage-panel:is([data-facet="Self"], [data-facet="Cinema"]) .stage-item[data-offset="0"] {
+    transform: scale(.92);
+  }
+
+  .stage-panel[data-facet="Cinema"] .stage-item[data-offset="-1"] {
+    transform: translateX(calc(-1 * var(--stub-spread))) scale(.89) rotate(-1.5deg);
+  }
+
+  .stage-panel[data-facet="Cinema"] .stage-item[data-offset="1"] {
+    transform: translateX(var(--stub-spread)) scale(.89) rotate(1.5deg);
+  }
+}
+
+[data-desktop-preview] .stage-item[data-offset="0"]:is(:hover, :focus-visible) .ticket-slot {
+  grid-template-rows: 1fr;
+  transition-delay: 110ms;
+}
+
+[data-desktop-preview] .stage-item[data-offset="0"]:is(:hover, :focus-visible) .ticket-slip {
+  transform: none;
+  transition-delay: 110ms;
+}
+
+[data-desktop-preview] .stage-item[data-offset="0"]:is(:hover, :focus-visible) .ticket-stub {
+  transform: translate(3px, 5px) rotate(2.5deg);
+}
+
+.art-ticket-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--paper) 62%, transparent);
+}
+
+.art-ticket-still {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 8px 0;
+}
+
+.art-ticket-still img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.art-ticket-title {
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--paper);
+}
+
+.art-ticket-foot {
+  margin-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: color-mix(in srgb, var(--paper) 72%, transparent);
+}
+
+.art-ticket-stamp {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  padding: 1px 5px;
+  border: 1px solid color-mix(in srgb, var(--accent-light) 75%, transparent);
+  color: var(--accent-light);
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   2. DRAWN — Anime Cel Sheet (Peg Holes) & Comic Folio (Spine Crease)
+   ========================================================================== */
+
+.art-drawn {
+  position: relative;
+  width: 222px;
+  height: 312px;
+  padding: 14px 15px 15px;
+  background: var(--paper-card);
+  border: 1px solid rgba(26, 26, 26, 0.24);
+  box-shadow: 0 14px 28px color-mix(in srgb, var(--ink) 15%, transparent);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.art-drawn.is-comic::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 10px;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(26, 26, 26, 0.16), transparent);
+}
+
+.art-drawn-pegs {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.art-drawn-pegs .peg-round {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid rgba(26, 26, 26, 0.35);
+  background: var(--paper);
+}
+
+.art-drawn-pegs .peg-slot {
+  width: 18px;
+  height: 7px;
+  border-radius: 4px;
+  border: 1px solid rgba(26, 26, 26, 0.35);
+  background: var(--paper);
+}
+
+.art-drawn-folio-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.art-drawn-plate {
+  position: relative;
+  flex: 1 1 auto;
+  margin: 10px 0;
+  border: 1px solid rgba(26, 26, 26, 0.14);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+}
+
+.art-drawn-plate img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.art-drawn-plate-title {
+  position: relative;
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.22;
+  color: var(--ink);
+}
+
+.art-drawn-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   3. BOOK — Old Library Due-Date Slip & Kraft Pocket
+   ========================================================================== */
+
+.art-book {
+  position: relative;
+  width: 228px;
+  height: 312px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.art-book-slip {
+  position: relative;
+  width: 100%;
+  height: 292px;
+  padding: 14px 16px 66px;
+  background-color: var(--paper-card);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 23px,
+    color-mix(in srgb, var(--accent) 16%, transparent) 23px,
+    color-mix(in srgb, var(--accent) 16%, transparent) 24px
+  );
+  background-position: 0 74px;
+  border: 1px solid rgba(26, 26, 26, 0.22);
+  box-shadow: 0 12px 24px color-mix(in srgb, var(--ink) 13%, transparent);
+  transition: transform 0.35s cubic-bezier(0.22, 0.8, 0.26, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+[data-desktop-preview] .stage-item[data-offset="0"]:is(:hover, :focus-visible) .art-book-slip {
+  transform: translateY(-14px);
+}
+
+.art-book-slip-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid rgba(26, 26, 26, 0.26);
+}
+
+.art-book-title {
+  margin-top: 8px;
+  font-size: 1.06rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.art-book-author {
+  margin-top: 3px;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.art-book-note {
+  margin-top: 12px;
+  font-size: 0.86rem;
+  line-height: 24px;
+  color: var(--ink-soft);
+}
+
+.art-book-stamp {
+  margin-top: auto;
+  align-self: flex-end;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: color-mix(in srgb, var(--accent) 82%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  padding: 2px 7px;
+  transform: rotate(-4deg);
+}
+
+.art-book-pocket {
+  position: absolute;
+  bottom: 0;
+  left: -4px;
+  right: -4px;
+  height: 68px;
+  background: var(--paper-deep);
+  border: 1px solid rgba(26, 26, 26, 0.2);
+  border-top: 1px solid rgba(26, 26, 26, 0.14);
+  box-shadow: 0 10px 18px color-mix(in srgb, var(--ink) 14%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   4. MUSIC — Square Vinyl Sleeve + Sliding Grooved Disc
+   ========================================================================== */
+
+.art-music {
+  position: relative;
+  width: 244px;
+  height: 244px;
+}
+
+.art-vinyl-disc {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, var(--accent) 0 15%, var(--ink) 15.5% 17%, transparent 17.5%),
+    repeating-radial-gradient(circle at center, var(--ink) 0 2px, var(--ink-soft) 2px 4px);
+  box-shadow: 0 12px 26px color-mix(in srgb, var(--ink) 28%, transparent);
+  transition: transform 0.65s cubic-bezier(0.22, 0.8, 0.26, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.art-vinyl-disc::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+.stage-item[data-offset="0"] .art-vinyl-disc {
+  transform: translateX(92px) rotate(24deg);
+}
+
+[data-desktop-preview] .stage-item[data-offset="0"]:is(:hover, :focus-visible) .art-vinyl-disc {
+  transform: translateX(104px) rotate(56deg);
+}
+
+.art-vinyl-sleeve {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  padding: 18px;
+  border: 1px solid rgba(26, 26, 26, 0.2);
+  box-shadow: 0 16px 32px color-mix(in srgb, var(--ink) 20%, transparent);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.art-vinyl-sleeve img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.art-vinyl-top {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(26, 26, 26, 0.6);
+  border-bottom: 1px solid rgba(26, 26, 26, 0.14);
+  padding-bottom: 6px;
+}
+
+.art-vinyl-title {
+  position: relative;
+  font-size: 1.32rem;
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--ink);
+}
+
+.art-vinyl-artist {
+  position: relative;
+  font-size: 0.92rem;
+  font-style: italic;
+  color: rgba(26, 26, 26, 0.72);
+}
+
+/* ==========================================================================
+   5. GAME — Translucent Jewel Case & Spine Hinge
+   ========================================================================== */
+
+.art-game {
+  position: relative;
+  width: 222px;
+  height: 298px;
+  padding: 8px 8px 10px 24px;
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(26, 26, 26, 0.22);
+  border-radius: 5px;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.75),
+    0 16px 30px color-mix(in srgb, var(--ink) 18%, transparent);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Left clear plastic hinge strip */
+.art-game::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 16px;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(26, 26, 26, 0.08) 0,
+    rgba(26, 26, 26, 0.08) 2px,
+    rgba(255, 255, 255, 0.45) 2px,
+    rgba(255, 255, 255, 0.45) 6px
+  );
+  border-right: 1px solid rgba(26, 26, 26, 0.16);
+}
+
+.art-game-banner {
+  padding: 5px 9px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  border-radius: 2px 2px 0 0;
+}
+
+.art-game-art {
+  position: relative;
+  flex: 1 1 auto;
+  padding: 14px;
+  border: 1px solid rgba(26, 26, 26, 0.12);
+  border-top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.art-game-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.art-game-title {
+  position: relative;
+  margin-top: auto;
+  font-size: 1.28rem;
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--ink);
+}
+
+.art-game-dev {
+  position: relative;
+  margin-top: 4px;
+  font-size: 0.86rem;
+  color: rgba(26, 26, 26, 0.72);
+}
+
+.art-game-foot {
+  margin-top: 6px;
+  display: flex;
+  justify-content: space-between;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+/* ---------- Mobile Tuning ---------- */
+
+@media (hover: none) and (pointer: coarse) {
+  .stage-nav-btn { display: none; }
+}
+
+@media (max-width: 720px) {
+  .artifact-stage {
+    min-height: 360px;
+  }
+  .stage-item[data-offset="0"].is-vinyl-centered {
+    transform: translate(calc(-50% - 22px), -50%) scale(0.92);
+  }
+  .stage-item[data-offset="0"] {
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+  .stage-item[data-offset="-1"] {
+    transform: translate(calc(-50% - 70px), calc(-50% + 6px)) scale(0.8) rotate(-5deg);
+  }
+  .stage-item[data-offset="1"] {
+    transform: translate(calc(-50% + 70px), calc(-50% + 6px)) scale(0.8) rotate(5deg);
+  }
+  .stage-item[data-offset="-2"],
+  .stage-item[data-offset="2"],
+  .stage-item[data-offset="-3"],
+  .stage-item[data-offset="3"] {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .stage-item[data-offset="0"] .art-vinyl-disc {
+    transform: translateX(64px) rotate(24deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticket-slot,
+  .ticket-slip,
+  .ticket-stub,
+  .stage-item,
+  .art-book-slip,
+  .art-vinyl-disc {
+    transition: none !important;
+  }
+}

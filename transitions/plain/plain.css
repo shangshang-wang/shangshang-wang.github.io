@@ -1,0 +1,50 @@
+.studio-bumper {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: var(--paper, #f4ece7);
+  cursor: pointer;
+  transition: opacity 240ms ease;
+}
+
+.studio-bumper.is-exiting {
+  opacity: 0;
+}
+
+.studio-strip {
+  --frame-size: min(calc(94vw * 384 / 2998), 204px, 88vh);
+  display: flex;
+}
+
+.studio-frame {
+  width: calc(var(--frame-size) * var(--frame-width));
+  height: var(--frame-size);
+  background-image: var(--strip-image);
+  background-size: calc(var(--frame-size) * 2998 / 384) var(--frame-size);
+  background-position: calc(var(--frame-size) * var(--frame-offset)) 0;
+  background-repeat: no-repeat;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 140ms ease-out;
+}
+
+.studio-frame.is-visible {
+  clip-path: inset(0);
+}
+
+@media (max-width: 640px), (max-width: 960px) and (pointer: coarse) {
+  .studio-strip {
+    --frame-size: min(44vw, 22vh, 192px);
+    --frame-size: min(44vw, 22svh, 192px);
+    display: grid;
+    grid-template-columns: repeat(2, var(--frame-size));
+    row-gap: calc(var(--frame-size) / 32);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-bumper {
+    display: none;
+  }
+}

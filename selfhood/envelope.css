@@ -1,0 +1,315 @@
+/* ==========================================================================
+   Envelopes & Letter Reader
+   ========================================================================== */
+
+.thinking-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+  margin-bottom: 1.4rem;
+}
+
+.envelope-wrap[hidden],
+.thinking-index-wrap[hidden] {
+  display: none;
+}
+
+/* ---------- Laid-paper correspondence envelope ---------- */
+
+.art-envelope {
+  --laid: repeating-linear-gradient(2deg, transparent 0 2px, #816a5820 2.3px, transparent 3px);
+  --chain: repeating-linear-gradient(92deg, transparent 0 29px, #fff8ec52 30px, transparent 31px);
+  --flap-angle: 0deg;
+  --insert-rise: 0px;
+  --lining: 0;
+  --flap-layer: 4;
+  position: relative;
+  width: min(296px, 58vw);
+  aspect-ratio: 296 / 192;
+  perspective: 960px;
+  filter: drop-shadow(0 7px 7px #34221c26);
+}
+
+.stage-panel[data-facet="Self"] {
+  --letter-spread: min(142px, calc(50vw - min(148px, 29vw) - 14px));
+}
+.stage-panel[data-facet="Self"] .stage-item[data-offset="-1"] {
+  transform: translate(calc(-1 * var(--letter-spread)), 6px) scale(.89) rotate(-4deg);
+}
+.stage-panel[data-facet="Self"] .stage-item[data-offset="1"] {
+  transform: translate(var(--letter-spread), 6px) scale(.89) rotate(4deg);
+}
+
+.env-back,
+.env-pocket,
+.env-flap {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+}
+
+.env-back {
+  background: linear-gradient(150deg, #b5a299, #d1c0b6 60%, #b7a399);
+  border: 1px solid #a28c7e;
+}
+
+.env-insert {
+  position: absolute;
+  z-index: 2;
+  inset: 5px 4.5% 7px;
+  padding: 0.55rem 7%;
+  border: 1px solid #d5c9bb;
+  background: linear-gradient(110deg, #fffcf7, #f9f5ec);
+  color: var(--ink);
+  box-shadow: 0 1px 4px #513d3024;
+  overflow: hidden;
+  transform: translateY(var(--insert-rise));
+  transition: transform 420ms cubic-bezier(.22,.8,.25,1);
+}
+
+.env-opening { margin-top: 0.15rem; }
+
+.env-pocket {
+  z-index: 3;
+  overflow: hidden;
+  clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+  border: 1px solid #baa997;
+  background: var(--laid), var(--chain), linear-gradient(110deg, #e7dacb, #f3ebde 46%, #e3d4c4);
+}
+
+.env-pocket::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 100%, 49% 40%, 51% 40%, 100% 100%);
+  background: var(--laid), var(--chain), linear-gradient(0deg, #eee3d4, #e0d1bf);
+}
+
+.env-face-title {
+  position: absolute;
+  z-index: 4;
+  inset: 60% 5% 2%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  text-wrap: balance;
+  font-size: clamp(1.05rem, 4vw, 1.42rem);
+  line-height: 1.15;
+  color: #533839;
+  pointer-events: none;
+}
+
+.env-flap {
+  z-index: var(--flap-layer);
+  height: 61%;
+  transform-origin: center top;
+  transform: rotateX(var(--flap-angle));
+  filter: drop-shadow(0 1.5px 1.3px #513d3052);
+  transition: transform 400ms cubic-bezier(.22,.8,.25,1), z-index 0s 125ms;
+}
+
+.env-flap::before,
+.env-flap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 53% 96%, 51% 99%, 50% 100%, 49% 99%, 47% 96%);
+}
+
+.env-flap::before {
+  background: var(--laid), var(--chain), linear-gradient(160deg, #fbf5e9, #e8dcca);
+}
+
+.env-flap::after {
+  inset: 3px 6px 6px;
+  background: linear-gradient(150deg, #bca9a2, #d4c3bc);
+  opacity: var(--lining);
+  transition: opacity 130ms 105ms;
+}
+
+/* Keep the closed envelope close to the tabs. The button's padding gives
+   the raised flap room while keeping the pointer inside the same hit area. */
+[data-desktop-preview] .stage-panel[data-facet="Self"] .stage-item {
+  transition-property: transform, opacity, filter, padding-top;
+  transition-duration: .52s, .42s, .42s, .4s;
+}
+
+[data-desktop-preview] .stage-panel[data-facet="Self"] .stage-item[data-offset="0"]:is(:hover, :focus-visible) {
+  padding-top: min(24vw, 7.4rem);
+}
+
+[data-desktop-preview] .stage-item[data-offset="0"]:is(:hover, :focus-visible) .art-envelope {
+  --flap-angle: 158deg;
+  --flap-layer: 1;
+  --insert-rise: -42px;
+  --lining: 1;
+}
+
+/* ==========================================================================
+   Tri-Fold Letter Stationery Texture (Unfolded Modal & Standalone Essay)
+   ========================================================================== */
+
+.letter-paper {
+  position: relative;
+  background-color: var(--paper-card);
+  /* Two delicate horizontal tri-fold creases (1/3 and 2/3 down the sheet) */
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(255, 255, 255, 0) 32.8%,
+      color-mix(in srgb, var(--ink) 6%, transparent) 33.2%,
+      rgba(255, 255, 255, 0.65) 33.45%,
+      color-mix(in srgb, var(--ink) 1.8%, transparent) 49%,
+      color-mix(in srgb, var(--ink) 2.5%, transparent) 66.2%,
+      color-mix(in srgb, var(--ink) 6%, transparent) 66.6%,
+      rgba(255, 255, 255, 0.65) 66.85%,
+      transparent 78%
+    );
+  box-shadow:
+    0 24px 54px color-mix(in srgb, var(--ink) 22%, transparent),
+    0 2px 6px color-mix(in srgb, var(--ink) 8%, transparent),
+    inset 0 0 0 1px rgba(26, 26, 26, 0.11);
+}
+
+/* ---------- Unfolded Letter Overlay ---------- */
+
+.unfold-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: color-mix(in srgb, var(--ink) 42%, transparent);
+  backdrop-filter: blur(4px);
+  overflow-y: auto;
+  padding: clamp(1rem, 4vw, 3rem) clamp(0.85rem, 3vw, 2rem);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.26s ease;
+}
+
+.unfold-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.unfold-sheet {
+  width: 100%;
+  max-width: 45rem;
+  margin: auto 0;
+  padding: clamp(1.7rem, 4.5vw, 3.3rem) clamp(1.4rem, 5vw, 3.6rem);
+  transform-origin: center top;
+  transform: translateY(24px) scaleY(0.78);
+  opacity: 0;
+  transition:
+    transform 0.46s cubic-bezier(0.22, 0.85, 0.28, 1),
+    opacity 0.3s ease;
+}
+
+.unfold-overlay.is-open .unfold-sheet {
+  transform: none;
+  opacity: 1;
+}
+
+.unfold-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 1.6rem;
+}
+
+.unfold-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.unfold-kicker svg {
+  width: 9px;
+  height: 9px;
+  display: block;
+}
+
+.unfold-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.15rem;
+  font-size: 0.9rem;
+}
+
+.unfold-close {
+  appearance: none;
+  background: none;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  padding: 0.24rem 0.8rem;
+  font-family: inherit;
+  font-size: 0.86rem;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.unfold-close:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.unfold-title {
+  font-size: clamp(1.85rem, 4.5vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+}
+
+.unfold-meta {
+  margin-top: 0.45rem;
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+
+.unfold-body {
+  margin-top: 1.8rem;
+  font-size: 1.12rem;
+  line-height: 1.74;
+  color: var(--ink-soft);
+}
+
+.unfold-body p + p {
+  margin-top: 1.25rem;
+}
+
+.unfold-body p:first-of-type::first-letter {
+  float: left;
+  font-size: 3.1rem;
+  line-height: 0.85;
+  padding-top: 0.08rem;
+  padding-right: 0.5rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .env-insert,
+  .env-flap,
+  .env-flap::after,
+  .unfold-overlay,
+  .unfold-sheet {
+    transition: none !important;
+  }
+}

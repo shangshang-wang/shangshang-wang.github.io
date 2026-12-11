@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <script src="../selfhood/facets.js"></script>
+  <script>
+    if (!window.SELFHOOD_FACETS.Music) {
+      document.documentElement.hidden = true;
+      location.replace("../index.html#music");
+    }
+  </script>
+  <title>Music Room — Ashton &amp; Upup</title>
+  <meta name="description" content="Vinyl listening room and essays on music — Selfhood by Ashton & Upup." />
+  <link rel="icon" type="image/png" href="../assets/avatar.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles/base.css" />
+  <link rel="stylesheet" href="../selfhood/envelope.css" />
+  <link rel="stylesheet" href="./music.css" />
+</head>
+<body>
+  <div class="page-shell fade-in">
+    <header class="site-header">
+      <a class="brand-home" href="../index.html#music">
+        <span class="back-marks" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><polygon points="12,2 22,21 2,21" fill="var(--accent-light)"/></svg>
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" fill="var(--accent)"/></svg>
+        </span>
+        <span>← Selfhood</span>
+      </a>
+      <span class="room-label">Selfhood · Music Room</span>
+    </header>
+
+    <main>
+      <p class="eyebrow">Selfhood · Listening Room</p>
+      <h1 class="page-title">Music</h1>
+      <p class="page-subtitle">
+        A dedicated vinyl shelf for albums that stay long enough to turn into essays. Drag records across, flip any sleeve for liner notes, and open the letter sheet to read.
+      </p>
+
+      <section class="music-deck-stage" id="music-deck-stage" aria-label="Vinyl listening shelf">
+        <button type="button" class="music-nav-btn prev" id="music-prev" aria-label="Previous record">←</button>
+        <div class="music-deck" id="music-deck"></div>
+        <button type="button" class="music-nav-btn next" id="music-next" aria-label="Next record">→</button>
+      </section>
+
+      <section class="music-caption" aria-live="polite">
+        <p class="music-caption-meta" id="music-meta"></p>
+        <h2 class="music-caption-title" id="music-title"></h2>
+        <p class="music-caption-album" id="music-album"></p>
+        <p class="music-caption-note" id="music-note"></p>
+        <div class="music-actions">
+          <button type="button" class="music-action-btn" id="music-flip-btn">Flip sleeve ↻</button>
+          <button type="button" class="music-action-btn is-primary" id="music-read-btn">Read essay →</button>
+        </div>
+        <p class="music-hint">← → browse · drag · space flip · enter read</p>
+        <div class="music-dots" id="music-dots"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Dedicated Listening Room · Selfhood</span>
+      <a href="../index.html#music">← Back to Selfhood</a>
+    </footer>
+  </div>
+
+  <!-- ==================== SHARED TRI-FOLD LETTER OVERLAY ==================== -->
+  <div class="unfold-overlay" id="unfold-overlay" role="dialog" aria-modal="true" aria-labelledby="unfold-title" hidden>
+    <article class="unfold-sheet letter-paper">
+      <div class="unfold-topbar">
+        <span class="unfold-kicker">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" fill="var(--accent)"/></svg>
+          <span id="unfold-kicker-text"></span>
+        </span>
+        <div class="unfold-actions">
+          <button type="button" class="unfold-close" id="unfold-close">Return ×</button>
+        </div>
+      </div>
+      <h2 class="unfold-title" id="unfold-title"></h2>
+      <p class="unfold-meta" id="unfold-meta"></p>
+      <div class="unfold-body" id="unfold-body"></div>
+    </article>
+  </div>
+
+  <script src="./records.js"></script>
+  <script src="./music.js"></script>
+</body>
+</html>
