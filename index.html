@@ -1776,8 +1776,15 @@
       function buildArtifactHtml(item, idx) {
         const code = String(idx + 1).padStart(2, "0");
         if (item.facet === "Self") {
+          const resolvedSelfCover = resolveSelfhoodPath(item.cover);
+          const envArtUrl = resolvedSelfCover
+            ? new URL(resolvedSelfCover, document.baseURI).href
+            : "";
+          const envArtStyle = envArtUrl
+            ? ` style="--env-art: url('${escapeHtml(envArtUrl)}')"`
+            : "";
           return `
-            <div class="artifact art-envelope" aria-hidden="true">
+            <div class="artifact art-envelope${envArtUrl ? " has-art" : ""}"${envArtStyle} aria-hidden="true">
               <div class="env-back"></div>
               <div class="env-insert">
                 <p class="env-opening">${escapeHtml(item.opening || item.paragraphs?.[0] || "")}</p>
@@ -1821,33 +1828,32 @@
         if (item.facet === "Drawn") {
           const isComic = item.type === "Comic";
           const topBar = isComic
-            ? `<div class="art-drawn-top"><span>FOLIO ${code}</span><span>COMIC · ${escapeHtml(item.year)}</span></div>`
+            ? `<div class="art-drawn-top"><span>${escapeHtml(item.genre || "")}</span><span>${escapeHtml(item.year)}</span></div>`
             : `<div class="art-drawn-top">
-                <span>${escapeHtml(item.cutCode || `CUT ${code}`)}</span>
+                <span>${escapeHtml(item.genre || "")}</span>
                 <div class="art-drawn-pegs" aria-hidden="true"><span class="peg-round"></span><span class="peg-slot"></span><span class="peg-round"></span></div>
                 <span>${escapeHtml(item.year)}</span>
               </div>`;
+          const drawnLayers = resolvedCover
+            ? `<img class="art-drawn-ink" src="${escapeHtml(resolvedCover)}" alt="" loading="lazy" />
+               <img class="art-drawn-color" src="${escapeHtml(resolvedCover)}" alt="${escapeHtml(item.subject)}" loading="lazy" />
+               <span class="art-drawn-sheen" aria-hidden="true"></span>`
+            : `${item.genre ? `<span class="art-drawn-plate-genre">${escapeHtml(item.genre)}</span>` : ""}
+               <span class="art-drawn-plate-title">${escapeHtml(item.subject)}</span>
+               ${item.studio ? `<span class="art-drawn-plate-studio">${escapeHtml(item.studio)}</span>` : ""}`;
           return `
             <div class="artifact art-drawn ${isComic ? "is-comic" : ""}">
-              <div class="art-drawn-body">
+              <div class="art-drawn-sheet">
                 ${topBar}
                 <div class="art-drawn-plate" style="--cover-tint:${escapeHtml(item.tint || "var(--paper-deep)")}">
-                  ${coverImg}
-                  ${!coverImg ? `
-                    ${item.genre ? `<span class="art-drawn-plate-genre">${escapeHtml(item.genre)}</span>` : ""}
-                    <span class="art-drawn-plate-title">${escapeHtml(item.subject)}</span>
-                    ${item.studio ? `<span class="art-drawn-plate-studio">${escapeHtml(item.studio)}</span>` : ""}
-                  ` : ""}
+                  ${drawnLayers}
                 </div>
-              </div>
-              ${item.drawnNote?.text ? `<div class="drawn-slot"><div class="drawn-mouth">
-                <div class="drawn-slip" id="drawn-note-${idx}">${reviewHtml(item.drawnNote)}</div>
-              </div></div>` : ""}
-              <div class="art-drawn-foot">
-                <div class="art-drawn-title">${escapeHtml(item.subject)}</div>
-                <div class="art-drawn-meta">
-                  <span>${escapeHtml(item.creator)}</span>
-                  <span class="art-drawn-stamp">${isComic ? "COMIC" : "ANIME"}</span>
+                <div class="art-drawn-foot">
+                  <div class="art-drawn-title">${escapeHtml(item.subject)}</div>
+                  <div class="art-drawn-meta">
+                    <span>${escapeHtml(item.creator)}</span>
+                    <span class="art-drawn-stamp">${isComic ? "COMIC" : "ANIME"}</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1855,21 +1861,48 @@
         }
 
         if (item.facet === "Book") {
+          const resolvedAuthor = resolveSelfhoodPath(item.authorAvatar);
+          const authorImg = resolvedAuthor
+            ? `<img src="${escapeHtml(resolvedAuthor)}" alt="${escapeHtml(item.creator)}" loading="lazy" />`
+            : `<span class="art-book-portrait-fallback">${escapeHtml((item.creator || "?")[0])}</span>`;
           return `
-            <div class="artifact art-book">
-              <div class="art-book-slip">
-                <div class="art-book-slip-head">
-                  <span>BK-${code}</span>
-                  <span>DATE DUE</span>
-                </div>
-                <div class="art-book-title">${escapeHtml(item.subject)}</div>
-                <div class="art-book-author">${escapeHtml(item.creator)}</div>
-                <div class="art-book-note">${escapeHtml(item.excerpt)}</div>
-                <div class="art-book-stamp">${escapeHtml(item.year)}</div>
+            <div class="artifact art-book" style="--cover-tint:${escapeHtml(item.tint || "var(--paper-deep)")}">
+              <div class="art-book-bookmark" aria-hidden="true">
+                <span class="art-book-bookmark-eyelet"></span>
               </div>
-              <div class="art-book-pocket">
-                <span>ASHTON LIBRARY</span>
-                <span>NO. ${code}</span>
+              <div class="art-book-pages" aria-hidden="true"></div>
+              <div class="art-book-interior">
+                <div class="art-book-page-head">${escapeHtml(item.subject)}</div>
+                <div class="art-book-quotes">
+                  <blockquote class="art-book-quote">“${escapeHtml(item.bookQuote || item.excerpt || "")}”</blockquote>
+                  ${item.bookQuoteSecondary ? `<span class="art-book-quote-sep" aria-hidden="true"></span>
+                  <blockquote class="art-book-quote art-book-quote-sub${item.bookQuoteSecondaryLang ? " is-original" : ""}"${item.bookQuoteSecondaryLang ? ` lang="${escapeHtml(item.bookQuoteSecondaryLang)}"` : ""}>${item.bookQuoteSecondaryLang ? escapeHtml(item.bookQuoteSecondary) : `“${escapeHtml(item.bookQuoteSecondary)}”`}</blockquote>` : ""}
+                </div>
+                <div class="art-book-page-foot">— ${escapeHtml(item.creator)}</div>
+              </div>
+              <div class="art-book-leaf">
+                <div class="art-book-leaf-front">
+                  <div class="art-book-cover">
+                    ${coverImg}
+                    ${!coverImg ? `<span class="art-book-cover-fallback">${escapeHtml(item.subject)}</span>` : ""}
+                  </div>
+                  <div class="art-book-spine" aria-hidden="true"></div>
+                  <div class="art-book-obi">
+                    <div class="art-book-obi-head">
+                      <span>${escapeHtml(item.genre || "BOOK")}</span>
+                      <span>${escapeHtml(item.year)}</span>
+                    </div>
+                    <div class="art-book-title">${escapeHtml(item.subject)}</div>
+                    <div class="art-book-meta">
+                      <span class="art-book-author">${escapeHtml(item.creator)}</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="art-book-leaf-back">
+                  <div class="art-book-page-head">${escapeHtml([item.genre || "BOOK", item.year].filter(Boolean).join(" · "))}</div>
+                  <div class="art-book-portrait-frame">${authorImg}</div>
+                  <div class="art-book-portrait-name">${escapeHtml(item.creator)}</div>
+                </div>
               </div>
             </div>
           `;
@@ -1936,8 +1969,6 @@
           btn.innerHTML = buildArtifactHtml(item, idx);
           if (item.facet === "Cinema" && item.ticketReview?.text) {
             btn.setAttribute("aria-describedby", `ticket-review-${idx}`);
-          } else if (item.facet === "Drawn" && item.drawnNote?.text) {
-            btn.setAttribute("aria-describedby", `drawn-note-${idx}`);
           }
 
           btn.addEventListener("click", () => {
@@ -1979,7 +2010,7 @@
           if (offset > items.length / 2) offset -= items.length;
           if (offset < -items.length / 2) offset += items.length;
           node.tabIndex = offset === 0 ? 0 : -1;
-          node.setAttribute("aria-label", (offset === 0 ? "Open " : "Select ") + (items[idx].facet === "Cinema" || items[idx].facet === "Drawn" ? items[idx].subject : items[idx].title));
+          node.setAttribute("aria-label", (offset === 0 ? "Open " : "Select ") + (items[idx].facet === "Cinema" || items[idx].facet === "Drawn" || items[idx].facet === "Book" ? items[idx].subject : items[idx].title));
           node.classList.toggle("is-vinyl-centered", items[idx].facet === "Music" && offset === 0);
           if (Math.abs(offset) <= 3) {
             delete node.dataset.hidden;
@@ -1998,7 +2029,7 @@
       function updateStageCaption(items) {
         const cur = items[stageIdx];
         if (!cur) return;
-        const titleOnArtifact = cur.facet === "Self" || cur.facet === "Cinema" || cur.facet === "Drawn";
+        const titleOnArtifact = true;
         stageTitle.hidden = titleOnArtifact;
         stageTitle.textContent = titleOnArtifact ? "" : (cur.subject || cur.title);
         stageCreator.hidden = titleOnArtifact;
@@ -2138,11 +2169,16 @@
       function openEssay(item, trigger) {
         if (!item) return;
         unfoldOverlay.dataset.facet = item.facet;
+        if (item.facet === "Book" && item.bookForm) {
+          unfoldOverlay.dataset.bookForm = item.bookForm;
+        } else {
+          delete unfoldOverlay.dataset.bookForm;
+        }
         unfoldKickerText.textContent = item.facet;
         unfoldTitle.textContent = item.title;
         unfoldMeta.hidden = item.facet === "Self";
         const credits = [item.subject, [item.creator, item.year && `(${item.year})`].filter(Boolean).join(" ")];
-        if (item.facet !== "Cinema" && item.facet !== "Drawn") credits.push(item.date);
+        if (item.facet !== "Cinema" && item.facet !== "Drawn" && item.facet !== "Book") credits.push(item.date);
         unfoldMeta.textContent = unfoldMeta.hidden ? "" : credits.filter(Boolean).join(" · ");
         const readerNote = item.facet === "Cinema"
           ? item.ticketReview
@@ -2150,7 +2186,7 @@
         cinemaReview.hidden = !readerNote?.text;
         cinemaReview.innerHTML = cinemaReview.hidden ? "" : reviewHtml(readerNote, true);
         cinemaVisual.replaceChildren();
-        if ((item.facet === "Cinema" || item.facet === "Drawn") && (item.still || item.cover)) {
+        if ((item.facet === "Self" || item.facet === "Cinema" || item.facet === "Drawn" || item.facet === "Book") && (item.still || item.cover)) {
           const image = new Image();
           image.alt = item.still ? (item.stillAlt || `Still from ${item.subject}`) : `${item.subject} visual`;
           image.src = resolveSelfhoodPath(item.still || item.cover);
@@ -2162,7 +2198,25 @@
         } else {
           unfoldStandalone.hidden = true;
         }
-        unfoldBody.innerHTML = item.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+        if (item.facet === "Drawn") {
+          unfoldBody.innerHTML = item.paragraphs.map((p, idx) => {
+            const cutNo = String(idx + 1).padStart(2, "0");
+            const cutSrc = resolveSelfhoodPath(item.cuts?.[idx] || "");
+            const panelVisual = cutSrc
+              ? `<img src="${escapeHtml(cutSrc)}" alt="${escapeHtml(item.subject)} — Cut ${cutNo}" loading="lazy" />`
+              : `<span class="drawn-cut-empty">CUT ${cutNo}</span>`;
+            return `
+              <div class="drawn-cut-row">
+                <figure class="drawn-cut-panel">
+                  <div class="drawn-cut-frame">${panelVisual}</div>
+                </figure>
+                <p class="drawn-cut-note">${escapeHtml(p)}</p>
+              </div>
+            `;
+          }).join("");
+        } else {
+          unfoldBody.innerHTML = item.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+        }
         showSheet(trigger);
       }
 

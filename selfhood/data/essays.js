@@ -16,7 +16,7 @@ window.ESSAYS_DATA = [
     excerpt: "Wanderlust opens me to what I could not anticipate; wonderlust keeps an encounter unfolding after it has ended.",
     opening: "I recognize something of Aries in my impulse to move outward, and something of INFJ in my tendency to turn inward and reflect.",
     tint: "#eee4d8",
-    cover: "",
+    cover: "./posters/self-wanderlust.jpg",
     standalone: "",
     paragraphs: [
       "I recognize something of Aries in my impulse to move outward, and something of INFJ in my tendency to turn inward and reflect. One wants to enter experience; the other searches for connections within it. My interest in stories brings them together. Wanderlust opens me to what I could not anticipate; wonderlust keeps an encounter unfolding after it has ended.",
@@ -40,7 +40,7 @@ window.ESSAYS_DATA = [
     excerpt: "On the name 上上 (“Upup”), growing up small inside something immense, Sisyphus’s walk down the slope, and staying reachable.",
     opening: "A road offers a route; a destination promises arrival. Upward offers neither…",
     tint: "#f3ebe1",
-    cover: "",
+    cover: "./posters/self-returning.jpg",
     standalone: "./essays/a-practice-of-returning.html",
     paragraphs: [
       "A road offers a route; a destination promises arrival. Upward offers neither. Forward has something to follow or reach; upward has only open sky, so its impulse must begin within. Yet “Upup” sounds light: a doubled syllable, 上上 carried into English, with a childlike skip.",
@@ -113,15 +113,25 @@ window.ESSAYS_DATA = [
     addedOn: "2026-12-11",
     facet: "Drawn",
     type: "Anime",
+    cutCode: "CUT 01",
+    genre: "Space Western",
+    studio: "Sunrise",
     title: "Between Bounties",
     subject: "Cowboy Bebop",
     creator: "Shinichiro Watanabe",
     year: "1998",
     date: "Essay Draft · Drawn",
+    drawnNote: {
+      text: "Whatever happens, happens.",
+      author: "Spike Spiegel",
+      publication: "Sunrise · 1998"
+    },
     workIntro: "Aboard the Bebop, a crew of bounty hunters chases fugitives across the solar system, usually with just enough fuel and too little money for dinner.",
     excerpt: "The quiet stretches between the crew’s jobs.",
     tint: "#dad2c0",
-    cover: "",
+    cover: "./posters/cowboy-bebop.jpg",
+    still: "",
+    cuts: ["./posters/cut-cowboy-bebop-01.jpg"],
     standalone: "",
     paragraphs: [
       "A bounty gives the crew somewhere to go. The kitchen tells us what happened when they got there. Jet serves bell peppers and beef without the beef, and Spike objects to the name of the dish. For a moment the whole solar system shrinks to a pan and two men who have had this argument before."
@@ -132,15 +142,25 @@ window.ESSAYS_DATA = [
     addedOn: "2026-12-11",
     facet: "Drawn",
     type: "Anime",
+    cutCode: "CUT 02",
+    genre: "Edo Hip-Hop",
+    studio: "Manglobe",
     title: "Two Ways to Draw a Sword",
     subject: "Samurai Champloo",
     creator: "Shinichiro Watanabe",
     year: "2004",
     date: "Essay Draft · Drawn",
+    drawnNote: {
+      text: "Don’t live your life making up excuses. The one making your choices is yourself.",
+      author: "Mugen",
+      publication: "Manglobe · 2004"
+    },
     workIntro: "Fuu recruits two rival swordsmen to find a samurai who smells of sunflowers. Their journey through Edo-period Japan moves to a hip-hop beat.",
     excerpt: "Mugen and Jin keep different time.",
     tint: "#dce0dd",
-    cover: "",
+    cover: "./posters/samurai-champloo.jpg",
+    still: "",
+    cuts: ["./posters/cut-samurai-champloo-01.jpg"],
     standalone: "",
     paragraphs: [
       "Jin waits for an opening. Mugen seems willing to fall over if the fall lets him strike from an unexpected angle. Their first fight makes both men recognizable by movement alone. Fuu’s bargain gives the series a lovely practical problem: how do you get these two to walk down the same road?"
@@ -153,6 +173,8 @@ window.ESSAYS_DATA = [
     addedOn: "2026-12-10",
     facet: "Book",
     type: "",
+    bookForm: "sonnet",
+    genre: "Novel in Verse",
     title: "Winged Monsters & Volcanoes in Anne Carson",
     subject: "Autobiography of Red",
     creator: "Anne Carson",
@@ -161,10 +183,16 @@ window.ESSAYS_DATA = [
     workIntro: "This novel in verse reimagines Geryon, the red-winged figure of Greek myth, as a young photographer in love with Herakles.",
     excerpt: "Writing myth in camera exposures—where classical meter fractures into modern vulnerability.",
     tint: "#dfc8be",
-    cover: "",
+    cover: "./posters/autobiography-of-red.jpg",
+    authorAvatar: "./posters/author-anne-carson.jpg",
+    bookQuote: "The world poured back and forth between their eyes once or twice.",
+    bookQuoteSecondary: "Words bounce. Words, if you let them, will do what they want to do and what they have to do.",
     standalone: "",
     paragraphs: [
-      "Placeholder Book essay represented by the library due-date slip on stage."
+      "A boy with red wings hides them in a coat,\nAnd learns to hold the world inside a lens;\nHe measures every shutter-click and note,\nWhere ancient myth begins and boyhood ends.",
+      "Herakles laughs and steps into the frame,\nA flash of gold across the kitchen floor;\nWhat burns in Geryon has no gentle name,\nA quiet heat that opens like a door.",
+      "They travel south where sulfur stains the air,\nAbove the crater’s red and waiting rim;\nTime fractures in the darkroom’s silver glare,\nAnd memory keeps developing on him.",
+      "No monster here—only a frame held tight,\nTo catch the fleeting redness of the light."
     ]
   },
   {
@@ -172,6 +200,8 @@ window.ESSAYS_DATA = [
     addedOn: "2026-12-11",
     facet: "Book",
     type: "",
+    bookForm: "haiku",
+    genre: "Memoir",
     title: "A Piano at Either End",
     subject: "Music Sets You Free",
     creator: "Ryuichi Sakamoto",
@@ -180,10 +210,16 @@ window.ESSAYS_DATA = [
     workIntro: "In two memoirs collected in one English volume, Sakamoto recalls his first piano lessons, his years with Yellow Magic Orchestra, and the music he made near the end of his life.",
     excerpt: "A lifetime heard from two different distances.",
     tint: "#d5cfc6",
-    cover: "",
+    cover: "./posters/music-sets-you-free.jpg",
+    authorAvatar: "./posters/author-ryuichi-sakamoto.jpg",
+    bookQuote: "How many more times will I watch the full moon rise?",
+    bookQuoteSecondary: "ぼくはあと何回、満月を見るだろう",
+    bookQuoteSecondaryLang: "ja",
     standalone: "",
     paragraphs: [
-      "A childhood piano lesson and a late recording session sit at opposite ends of this book. Between them come synthesizers, studios, orchestras, and film sets. Reading the two memoirs together gives the early lessons an unexpected afterlife: decades later, the sound of a single piano still merits Sakamoto’s full attention."
+      "First keys in the dusk—\na small hand tests the silence,\nwaiting for a note.",
+      "Wires hum through the city,\nsynthesizers bend the rain,\nstill one quiet chord.",
+      "How many full moons\nleft to listen as they rise?\nSound outlives the room."
     ]
   },
 
