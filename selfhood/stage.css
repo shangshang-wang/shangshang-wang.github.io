@@ -379,43 +379,94 @@
   height: auto;
 }
 
-.stage-panel .stage-item:is([data-offset="-1"], [data-offset="0"], [data-offset="1"]) {
+.stage-panel .stage-item {
   grid-area: 1 / 1;
   position: relative;
   inset: auto;
 }
 
-.stage-panel .stage-item[data-offset="0"] {
-  transform: none;
+.stage-panel {
+  --stub-step: clamp(32px, 5vw, 54px);
 }
 
-.stage-panel {
-  --stub-spread: clamp(20px, 4vw, 32px);
-  /* Extra resting offset is outside the card’s transform transition. */
-  --stub-rest-offset: clamp(12px, 2vw, 24px);
+.stage-panel .stage-item[data-offset="0"] {
+  z-index: 20;
+  opacity: 1;
+  transform: translateX(0) scale(1) rotate(0deg);
 }
 
 .stage-panel .stage-item[data-offset="-1"] {
-  translate: calc(-1 * var(--stub-rest-offset));
-  transform: translateX(calc(-1 * var(--stub-spread))) scale(.97) rotate(-1.5deg);
+  z-index: 15;
+  opacity: 0.92;
+  transform: translateX(calc(-1 * var(--stub-step))) translateY(4px) scale(0.95) rotate(-2deg);
 }
 
 .stage-panel .stage-item[data-offset="1"] {
-  translate: var(--stub-rest-offset);
-  transform: translateX(var(--stub-spread)) scale(.97) rotate(1.5deg);
+  z-index: 15;
+  opacity: 0.92;
+  transform: translateX(var(--stub-step)) translateY(4px) scale(0.95) rotate(2deg);
+}
+
+.stage-panel .stage-item[data-offset="-2"] {
+  z-index: 10;
+  opacity: 0.72;
+  transform: translateX(calc(-1.9 * var(--stub-step))) translateY(10px) scale(0.89) rotate(-4deg);
+}
+
+.stage-panel .stage-item[data-offset="2"] {
+  z-index: 10;
+  opacity: 0.72;
+  transform: translateX(calc(1.9 * var(--stub-step))) translateY(10px) scale(0.89) rotate(4deg);
+}
+
+.stage-panel .stage-item[data-offset="-3"] {
+  z-index: 5;
+  opacity: 0.44;
+  transform: translateX(calc(-2.7 * var(--stub-step))) translateY(16px) scale(0.83) rotate(-6deg);
+}
+
+.stage-panel .stage-item[data-offset="3"] {
+  z-index: 5;
+  opacity: 0.44;
+  transform: translateX(calc(2.7 * var(--stub-step))) translateY(16px) scale(0.83) rotate(6deg);
+}
+
+.stage-panel .stage-item[data-hidden="true"] {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(0) scale(0.76) rotate(0deg);
 }
 
 @media (max-width: 720px) {
+  .stage-panel {
+    --stub-step: clamp(22px, 5vw, 34px);
+  }
+
   .stage-panel .stage-item[data-offset="0"] {
-    transform: scale(.92);
+    transform: translateX(0) scale(0.92) rotate(0deg);
   }
 
   .stage-panel .stage-item[data-offset="-1"] {
-    transform: translateX(calc(-1 * var(--stub-spread))) scale(.89) rotate(-1.5deg);
+    transform: translateX(calc(-1 * var(--stub-step))) translateY(4px) scale(0.87) rotate(-2deg);
   }
 
   .stage-panel .stage-item[data-offset="1"] {
-    transform: translateX(var(--stub-spread)) scale(.89) rotate(1.5deg);
+    transform: translateX(var(--stub-step)) translateY(4px) scale(0.87) rotate(2deg);
+  }
+
+  .stage-panel .stage-item[data-offset="-2"],
+  .stage-panel .stage-item[data-offset="-3"] {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(calc(-1.5 * var(--stub-step))) translateY(8px) scale(0.82) rotate(-3deg);
+  }
+
+  .stage-panel .stage-item[data-offset="2"],
+  .stage-panel .stage-item[data-offset="3"] {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(calc(1.5 * var(--stub-step))) translateY(8px) scale(0.82) rotate(3deg);
   }
 }
 

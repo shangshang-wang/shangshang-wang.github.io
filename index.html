@@ -1944,8 +1944,9 @@
         }
 
         if (item.facet === "Drawn") {
-          const isComic = item.type === "Comic";
-          const topBar = isComic
+          const isPrint = item.type === "Comic" || item.type === "Manga";
+          const drawnStamp = (item.type || "Anime").toUpperCase();
+          const topBar = isPrint
             ? `<div class="art-drawn-top"><span>${escapeHtml(item.genre || "")}</span><span>${escapeHtml(item.year)}</span></div>`
             : `<div class="art-drawn-top">
                 <span>${escapeHtml(item.genre || "")}</span>
@@ -1960,7 +1961,7 @@
                <span class="art-drawn-plate-title">${escapeHtml(item.subject)}</span>
                ${item.studio ? `<span class="art-drawn-plate-studio">${escapeHtml(item.studio)}</span>` : ""}`;
           return `
-            <div class="artifact art-drawn ${isComic ? "is-comic" : ""}">
+            <div class="artifact art-drawn ${isPrint ? "is-comic" : ""}">
               <div class="art-drawn-sheet">
                 ${topBar}
                 <div class="art-drawn-plate" style="--cover-tint:${escapeHtml(item.tint || "var(--paper-deep)")}">
@@ -1970,7 +1971,7 @@
                   <div class="art-drawn-title">${escapeHtml(item.subject)}</div>
                   <div class="art-drawn-meta">
                     <span>${escapeHtml(item.creator)}</span>
-                    <span class="art-drawn-stamp">${isComic ? "COMIC" : "ANIME"}</span>
+                    <span class="art-drawn-stamp">${escapeHtml(drawnStamp)}</span>
                   </div>
                 </div>
               </div>

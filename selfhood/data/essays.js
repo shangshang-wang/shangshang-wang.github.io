@@ -108,6 +108,87 @@ window.ESSAYS_DATA = [
       "Alma takes Elisabet’s silence for permission to keep talking. Watch her face at the end of a story: she still looks for an answer. When she discovers that her confidences have become material for a letter, those quiet evenings acquire a different shape. The listener has been telling a story of her own."
     ]
   },
+  {
+    id: "essay-worst-person-in-the-world",
+    addedOn: "2026-12-12",
+    facet: "Cinema",
+    type: "Movie",
+    title: "Oslo, Frozen in Mid-Sentence",
+    subject: "The Worst Person in the World",
+    creator: "Joachim Trier",
+    year: "2021",
+    genre: "Romantic Dramedy",
+    ticketReview: {
+      text: "It’s the rare film that allows a character to just be, loosing her from the constraints of plot, giving her a huge playground—here, the city of Oslo—in which to think, question, make mistakes, behave poorly, course-correct.",
+      author: "Sheila O’Malley",
+      publication: "The Criterion Collection",
+      url: "https://www.criterion.com/current/posts/7857-the-worst-person-in-the-world-lost-and-found"
+    },
+    workIntro: "Across twelve chapters in Oslo, Julie keeps changing her mind—between medicine, photography, writing, and the two men who love different versions of her.",
+    excerpt: "When changing your mind feels like the most honest thing you have left.",
+    tint: "#d9cec2",
+    cover: "./posters/worst-person-in-the-world.jpg",
+    still: "",
+    standalone: "",
+    paragraphs: [
+      "Julie keeps switching majors and apartments not out of carelessness, but because every finalized plan sounds slightly like someone else’s life. Watching her leave an exhibition party early or sit awake at the edge of Aksel’s desk feels less like indecisiveness than a quiet refusal to pretend that clarity has already arrived.",
+      "Even in the famous sequence where all of Oslo freezes around her sprint toward Eivind, the miracle is brief and slightly breathless. Time stops only long enough for desire to become unmistakable, then traffic resumes and the ordinary consequences wait at the corner. Joachim Trier treats turning thirty not as an arrival, but as learning how to live with an unfinished draft."
+    ]
+  },
+  {
+    id: "essay-eat-drink-man-woman",
+    addedOn: "2026-12-12",
+    facet: "Cinema",
+    type: "Movie",
+    title: "Sunday Dinner Without a Word",
+    subject: "Eat Drink Man Woman",
+    creator: "Ang Lee",
+    year: "1994",
+    genre: "Family Drama",
+    ticketReview: {
+      text: "The father feeds his daughters so lavishly, perhaps, because he communicates better with his cuisine than in conversation.",
+      author: "Roger Ebert",
+      publication: "Chicago Sun-Times",
+      url: "https://www.rogerebert.com/reviews"
+    },
+    workIntro: "Master chef Chu prepares an elaborate Sunday banquet each week for his three grown daughters in Taipei, even though his own sense of taste has begun to fade.",
+    excerpt: "A banquet table where every announcement arrives disguised as politeness.",
+    tint: "#dfd3c1",
+    cover: "./posters/eat-drink-man-woman.jpg",
+    still: "",
+    standalone: "",
+    paragraphs: [
+      "The opening five minutes of Eat Drink Man Woman could play entirely without subtitles: cleavers thinning ginger, oil hitting hot iron, fish scored and steamed to the second. Master Chu speaks with effortless authority at the stove, yet sits nearly tongue-tied at his own dining table while his three daughters brace for whichever announcement will interrupt the soup.",
+      "What moves me most on rewatch is how love keeps moving sideways in this house. Nobody says what they mean until their suitcases are practically packed, yet the care packed into every dish is real—and when Chu’s palate finally returns over a simple bowl at the end, it arrives only after the family stops performing Sunday dinner out of duty."
+    ]
+  },
+  {
+    id: "essay-yi-yi",
+    addedOn: "2026-12-12",
+    facet: "Cinema",
+    type: "Movie",
+    title: "The Back of Everyone’s Head",
+    subject: "Yi Yi",
+    creator: "Edward Yang",
+    year: "2000",
+    genre: "Family Epic",
+    ticketReview: {
+      text: "Yi Yi is ultimately a film that imparts its meaning and its impact through its exquisite sense of balance—between here and elsewhere, past and present. It is a film of, and about, grace.",
+      author: "Kent Jones",
+      publication: "The Criterion Collection",
+      url: "https://www.criterion.com/current/posts/434-yi-yi-time-and-space"
+    },
+    workIntro: "Over three hours in Taipei—between a wedding and a funeral—three generations of the Jian family try to understand what they missed in their own lives.",
+    excerpt: "Showing people the half of themselves that stands just behind them.",
+    tint: "#cdd2d4",
+    cover: "./posters/yi-yi.jpg",
+    still: "",
+    standalone: "",
+    paragraphs: [
+      "Eight-year-old Yang-Yang takes photographs of the backs of people’s heads because no one can see what lies right behind them. Edward Yang’s camera keeps a similar distance throughout the film—watching NJ and his first love walk along Tokyo’s rails from across the street, or framing Taipei apartments behind glass reflections where one life quietly overlaps another.",
+      "Few three-hour films feel so unhurried and so generous. Between a noisy wedding banquet at the start and a child’s short farewell at the end, nobody learns a neat lesson; instead, NJ realizes that even if given a second chance to relive his youth, he would probably make mostly the same choices—only now with a gentler patience for the people standing beside him."
+    ]
+  },
 
   // ==================== DRAWN (Cel & Folio) ====================
   {
@@ -166,6 +247,64 @@ window.ESSAYS_DATA = [
     standalone: "",
     paragraphs: [
       "Jin waits for an opening. Mugen seems willing to fall over if the fall lets him strike from an unexpected angle. Their first fight makes both men recognizable by movement alone. Fuu’s bargain gives the series a lovely practical problem: how do you get these two to walk down the same road?"
+    ]
+  },
+  {
+    id: "essay-look-back",
+    addedOn: "2026-12-12",
+    facet: "Drawn",
+    type: "Manga",
+    cutCode: "CUT 03",
+    genre: "One-Shot Drama",
+    studio: "Shueisha",
+    title: "Why Do You Draw?",
+    subject: "Look Back",
+    creator: "Tatsuki Fujimoto",
+    year: "2021",
+    date: "Essay Draft · Drawn",
+    drawnNote: {
+      text: "Why do you draw?",
+      author: "Kyomoto",
+      publication: "Shonen Jump+ · 2021"
+    },
+    workIntro: "Overconfident fourth-grader Fujino discovers a shut-in classmate whose manga backgrounds effortlessly eclipse hers—beginning a decade-long bond across closed doors and sketchbooks.",
+    excerpt: "A one-shot about pencil lead, rain-soaked steps, and the door between two desks.",
+    tint: "#ddd6cb",
+    cover: "./posters/drawn-look-back.jpg",
+    still: "",
+    cuts: ["./posters/cut-look-back-01.jpg"],
+    standalone: "",
+    paragraphs: [
+      "Tatsuki Fujimoto knows the whole weight of drawing lives in an empty panel of someone’s back hunched over a desk through winter and summer. When Fujino dances home down a country road in the rain—elated simply because Kyomoto praised her storyboards—the exhilaration feels physically earned by every cramped page she tossed aside. Years later, staring back at that closed bedroom door, the question “Why do you draw?” stops sounding like ambition and sounds instead like the only way to keep someone in the room a little longer."
+    ]
+  },
+  {
+    id: "essay-girl-on-the-shore",
+    addedOn: "2026-12-12",
+    facet: "Drawn",
+    type: "Manga",
+    cutCode: "CUT 04",
+    genre: "Coming-of-Age",
+    studio: "Ohta Publishing",
+    title: "Low Tide in a Small Town",
+    subject: "A Girl on the Shore",
+    creator: "Inio Asano",
+    year: "2009–2013",
+    date: "Essay Draft · Drawn",
+    drawnNote: {
+      text: "In town, there’s a tiny beach that’s never busy, not even in the summer.",
+      author: "Koume Sato",
+      publication: "Manga Erotics F · 2009"
+    },
+    workIntro: "In a quiet Japanese seaside town, two middle-schoolers drift into a guarded summer entanglement while neither can quite say what they are trying to outrun.",
+    excerpt: "Salt air, empty concrete breakwaters, and growing up slightly faster than you wanted.",
+    tint: "#cdd5db",
+    cover: "./posters/drawn-girl-on-the-shore.jpg",
+    still: "",
+    cuts: ["./posters/cut-girl-on-the-shore-01.jpg"],
+    standalone: "",
+    paragraphs: [
+      "Inio Asano draws small-town coastlines with almost uncomfortable clarity—power lines, vending machines buzzing after dark, wet gravel beside an empty breakwater. Koume and Isobe act older than fourteen because nobody around them seems sure how to be an adult either, yet small unguarded details keep giving away their age: bicycles dropped in the grass, half-heard rumors in homeroom, and the sudden silence after waves pull back off the concrete steps."
     ]
   },
 
@@ -297,6 +436,41 @@ window.ESSAYS_DATA = [
       "When an album refuses to hurry, you begin noticing what the room around your speakers was already doing. Traffic down the street, rain tapping an awning, the hum of a lamp—async leaves just enough space between its notes for your own afternoon to step inside the score."
     ]
   },
+  {
+    id: "essay-blu-swing-10th",
+    addedOn: "2026-12-12",
+    facet: "Music",
+    type: "",
+    genre: "Club Jazz / Nu-Jazz",
+    label: "junonsaisai · 10th Best",
+    title: "Tokyo Dusk at 116 BPM",
+    subject: "BLU-SWING 10th Anniversary Best",
+    creator: "BLU-SWING",
+    year: "2019",
+    date: "Essay Draft · Music",
+    workIntro: "Ten years of BLU-SWING gathered into sixteen tracks—blending crisp electric piano, breakbeat drums, and Yuri Tanaka’s unhurried vocals.",
+    excerpt: "Where late-night Tokyo club jazz softens into warm city light along the train line.",
+    tracks: [
+      "Sunset (2019 Remaster)",
+      "Syndrome",
+      "Find Your Way",
+      "Golden Time",
+      "Rain",
+      "Flash"
+    ],
+    tint: "#cfd7df",
+    cover: "./posters/music-blu-swing-10th.jpg",
+    musicReview: {
+      text: "A decade of Tokyo club jazz distilled into one fluid arc—acoustic piano, warm vocals, and crisp electronic grooves moving in effortless step.",
+      publication: "10th Anniversary Retrospective · 2019"
+    },
+    standalone: "",
+    paragraphs: [
+      "Put on the 2019 remaster of “Sunset” around five in the afternoon and the entire record’s posture makes instant sense. Yusuke Nakamura’s keyboards glide over tight, buoyant percussion without ever crowding the room, while Yuri Tanaka’s phrasing stays cool and conversational—never oversinging, trusting the groove to carry the weight of a long walk home.",
+      "Across sixteen tracks from their first decade, BLU-SWING move seamlessly between sunny acid-jazz chords (“Find Your Way,” “Golden Time”) and sleek late-night electronics (“Syndrome,” “Flash”). Nothing feels like a museum piece or a stiff compilation; the band’s acoustic warmth binds the dancefloor cuts to the ballads like chapters from the same Tokyo season.",
+      "What keeps me returning to this 10th Anniversary collection is its sense of companionable motion. It belongs to train windows after dusk, wet asphalt catching neon reflections, and work nights when you want rhythm sharp enough to keep going without breaking the calm."
+    ]
+  },
 
   // ==================== GAME (Jewel Cases) ====================
   {
@@ -358,6 +532,35 @@ window.ESSAYS_DATA = [
     standalone: "",
     paragraphs: [
       "Early in Central Yharnam, a gate refuses to open from your side. By the time you lift its latch from the other side, you have learned an entire neighborhood under pressure. Then you turn around. The lamp where you began is a few steps away. Relief comes from recognizing a place you were sure you had left far behind."
+    ]
+  },
+  {
+    id: "essay-death-stranding",
+    addedOn: "2026-12-12",
+    facet: "Game",
+    type: "",
+    genre: "Strand Action",
+    platform: "PS5 / PC",
+    setting: "UCA · Australia",
+    title: "A Ladder Left for a Stranger",
+    subject: "Death Stranding 1 & 2",
+    creator: "Kojima Productions",
+    year: "2019 / 2025",
+    date: "Essay Draft · Game",
+    accolades: [
+      { outlet: "METACRITIC", score: "90/100" },
+      { outlet: "IGN", score: "9/10" },
+      { outlet: "GAME AWARDS", score: "3× WIN" },
+      { outlet: "BAFTA", score: "TECH WIN" }
+    ],
+    workIntro: "Across ruined America and the shifting wastes of Australia, Sam Bridges hauls cargo, lays roads, and discovers structures left behind by unseen couriers.",
+    excerpt: "Turning isolation and logistics into the quietest kind of multiplayer solidarity.",
+    tint: "#c9d2d8",
+    cover: "./posters/game-death-stranding.jpg",
+    standalone: "",
+    paragraphs: [
+      "Before Death Stranding, few blockbuster games dared to make ankle-twist balance, worn boots, and crossing a freezing river the core drama of an open world. You spend twenty quiet minutes stumbling across basalt cliffs alone—and then, cresting a ridge just as your stamina blinks red, you spot a climbing anchor or a sheltered generator planted there by another player whose name you will never know.",
+      "Death Stranding 2: On the Beach expands that strange intimacy across wider terrain and louder confrontations without losing its heart: every rope, zip-line, and highway paver is still a quiet promise to the person walking ten minutes behind you. Kojima’s worlds can be extravagant and surreal, yet the memory that outlasts every cutscene is hitting “Like” beside a muddy ladder someone left across a chasm you could never have crossed alone."
     ]
   }
 ];
