@@ -17,6 +17,7 @@ window.ESSAYS_DATA = [
     opening: "I recognize something of Aries in my impulse to move outward, and something of INFJ in my tendency to turn inward and reflect.",
     tint: "#eee4d8",
     cover: "./posters/self-wanderlust.jpg",
+    artCredit: "Caspar David Friedrich",
     standalone: "",
     paragraphs: [
       "I recognize something of Aries in my impulse to move outward, and something of INFJ in my tendency to turn inward and reflect. One wants to enter experience; the other searches for connections within it. My interest in stories brings them together. Wanderlust opens me to what I could not anticipate; wonderlust keeps an encounter unfolding after it has ended.",
@@ -41,6 +42,7 @@ window.ESSAYS_DATA = [
     opening: "A road offers a route; a destination promises arrival. Upward offers neither…",
     tint: "#f3ebe1",
     cover: "./posters/self-returning.jpg",
+    artCredit: "Titian · Museo del Prado",
     standalone: "./essays/a-practice-of-returning.html",
     paragraphs: [
       "A road offers a route; a destination promises arrival. Upward offers neither. Forward has something to follow or reach; upward has only open sky, so its impulse must begin within. Yet “Upup” sounds light: a doubled syllable, 上上 carried into English, with a childlike skip.",
@@ -229,6 +231,8 @@ window.ESSAYS_DATA = [
     addedOn: "2026-12-10",
     facet: "Music",
     type: "",
+    genre: "Live Jazz",
+    label: "Riverside · RLP 376",
     title: "Conversation Inside Clinking Glasses",
     subject: "Sunday at the Village Vanguard",
     creator: "Bill Evans Trio",
@@ -236,11 +240,26 @@ window.ESSAYS_DATA = [
     date: "Essay Draft · Music",
     workIntro: "A live jazz album recorded in a New York club. Piano, bass, and drums trade phrases within earshot of the audience.",
     excerpt: "How Scott LaFaro’s bass lines freed the piano trio from accompaniment into three-way counterpoint.",
+    tracks: [
+      "Gloria’s Step",
+      "My Man’s Gone Now",
+      "Solar",
+      "Alice in Wonderland",
+      "All of You",
+      "Jade Visions"
+    ],
     tint: "#cfd3d6",
-    cover: "",
+    cover: "./posters/music-village-vanguard.jpg",
+    musicReview: {
+      text: "One musician slipping over and under another—as happens with all three in an aural basket weave—is something utterly new and different, often imitated but never replicated.",
+      author: "Thom Jurek",
+      publication: "AllMusic"
+    },
     standalone: "",
     paragraphs: [
-      "Placeholder Music essay represented by the square vinyl sleeve with sliding disc."
+      "What first strikes you about Sunday at the Village Vanguard is not even the trio—it is the room. Glasses clink, someone whispers halfway across a table, a cash register rings softly behind the bass solo. Instead of editing New York out, Riverside let the Sunday afternoon crowd remain inside the phrasing.",
+      "Within that small basement club, Scott LaFaro stopped behaving like a polite timekeeper. His bass walks up beside Bill Evans’s right hand, breaks off mid-sentence, and picks up again beneath Paul Motian’s brushwork. Rather than melody with accompaniment behind it, all three instruments carry equal weight in the same measure.",
+      "Knowing LaFaro died ten days after this recording gives the lightness of the session an unexpected ache. You hear three musicians discovering a freer conversation in real time, unaware that this single Sunday afternoon would turn out to be its complete surviving shape."
     ]
   },
   {
@@ -248,6 +267,8 @@ window.ESSAYS_DATA = [
     addedOn: "2026-12-10",
     facet: "Music",
     type: "",
+    genre: "Ambient / Electronic",
+    label: "Commmons · RZCM-86312",
     title: "Rain on Glass & Async Time",
     subject: "async",
     creator: "Ryuichi Sakamoto",
@@ -255,11 +276,25 @@ window.ESSAYS_DATA = [
     date: "Essay Draft · Music",
     workIntro: "Piano, synthesizers, and field recordings share the same space on this album, often moving at different speeds.",
     excerpt: "After illness, tuning piano keys and ambient tape loops back into mortality.",
+    tracks: [
+      "andata",
+      "disintegration",
+      "solari",
+      "ZURE",
+      "walker",
+      "fullmoon"
+    ],
     tint: "#d6d1ca",
-    cover: "",
+    cover: "./posters/music-async.jpg",
+    musicReview: {
+      text: "async is a humble record about appreciating the little things in life and taking in the fullness of sound, even at its most delicate.",
+      publication: "Resident Advisor"
+    },
     standalone: "",
     paragraphs: [
-      "Placeholder Music essay on Ryuichi Sakamoto’s async."
+      "After cancer treatment, Ryuichi Sakamoto spent months re-learning how sound settles into an ordinary room. On async, he left a piano slightly detuned and pointed microphones out toward rain on glass, wet pavement, and wind scraping through city branches, letting everyday noise stand at the same altitude as composed harmony.",
+      "True to the title, nothing tries to lock to a shared metronome. A spoken reading from Tarkovsky’s Solaris drifts past slow synthesizer chords; field recordings enter slightly too early or linger after a piano figure fades. Listening closely stops feeling like following a plot and starts feeling like watching two clocks run peacefully in different rooms.",
+      "When an album refuses to hurry, you begin noticing what the room around your speakers was already doing. Traffic down the street, rain tapping an awning, the hum of a lamp—async leaves just enough space between its notes for your own afternoon to step inside the score."
     ]
   },
 
@@ -269,18 +304,32 @@ window.ESSAYS_DATA = [
     addedOn: "2026-12-10",
     facet: "Game",
     type: "",
+    genre: "CRPG",
+    platform: "PC / Console",
+    setting: "Revachol · Martinaise",
     title: "Twenty-Four Voices in Martinaise",
     subject: "Disco Elysium",
     creator: "ZA/UM",
     year: "2019",
     date: "Essay Draft · Game",
+    gameCard: {
+      tag: "SHIVERS — Formidable: Success",
+      text: "The wind carries the salt of Martinaise and the murmur of twenty-four voices trying to remember who you were."
+    },
+    accolades: [
+      { outlet: "IGN", score: "9.6/10" },
+      { outlet: "PC GAMER", score: "92/100" },
+      { outlet: "GAME AWARDS", score: "4× GOTY" },
+      { outlet: "BAFTA", score: "3× WIN" }
+    ],
     workIntro: "A detective wakes with no memory and a murder to solve. Even his own faculties have opinions about how to proceed.",
     excerpt: "Making internal thought—shame, memory, failure, solidarity—the actual combat system.",
     tint: "#dad0be",
-    cover: "",
+    cover: "./posters/game-disco-elysium.jpg",
     standalone: "",
     paragraphs: [
-      "Placeholder Game essay represented by the translucent jewel case on stage."
+      "Most role-playing games ask what weapon you want to swing. Disco Elysium asks what kind of thought you are willing to live with. Every skill—Logic, Empathy, Half Light, Inland Empire—chimes in like an uninvited committee inside one hungover head, interrupting witnesses and arguing with your own pulse.",
+      "What stays longest is how failure refuses to end the scene. A botched roll in Martinaise does not reload cleanly to safety; it becomes the evening you sang karaoke out of tune or apologized to an inanimate mailbox. Embarrassment turns into plot, until piecing the murder back together feels inseparable from piecing back a person."
     ]
   },
   {
@@ -288,15 +337,24 @@ window.ESSAYS_DATA = [
     addedOn: "2026-12-11",
     facet: "Game",
     type: "",
+    genre: "Action RPG",
+    platform: "PS4",
+    setting: "Central Yharnam",
     title: "A Door in Central Yharnam",
     subject: "Bloodborne",
     creator: "FromSoftware",
     year: "2015",
     date: "Essay Draft · Game",
+    accolades: [
+      { outlet: "EDGE", score: "10/10" },
+      { outlet: "IGN", score: "9.1/10" },
+      { outlet: "METACRITIC", score: "92/100" },
+      { outlet: "EUROGAMER", score: "5/5" }
+    ],
     workIntro: "A hunter enters plague-stricken Yharnam on the night of the hunt. Beyond its locked doors, the city’s illness takes on stranger forms.",
     excerpt: "Learning a city from the other side of a locked gate.",
     tint: "#dfd7be",
-    cover: "",
+    cover: "./posters/game-bloodborne.jpg",
     standalone: "",
     paragraphs: [
       "Early in Central Yharnam, a gate refuses to open from your side. By the time you lift its latch from the other side, you have learned an entire neighborhood under pressure. Then you turn around. The lamp where you began is a few steps away. Relief comes from recognizing a place you were sure you had left far behind."

@@ -4,6 +4,6 @@ window.SELFHOOD_FACETS = {
   Cinema: true,
   Drawn: true,
   Book: true,
-  Music: false,
-  Game: false
+  Music: true,
+  Game: true
 };

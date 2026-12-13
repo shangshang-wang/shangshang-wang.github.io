@@ -116,10 +116,6 @@
   filter: none;
 }
 
-.stage-item[data-offset="0"].is-vinyl-centered {
-  transform: translate(calc(-50% - 34px), -50%) translateZ(0) scale(1);
-}
-
 .stage-item[data-offset="-1"] {
   z-index: 15;
   opacity: 0.9;
@@ -393,22 +389,18 @@
   transform: none;
 }
 
-.stage-panel[data-facet="Music"] .stage-item[data-offset="0"].is-vinyl-centered {
-  transform: translateX(-34px);
-}
-
-.stage-panel:not([data-facet="Self"]) {
+.stage-panel {
   --stub-spread: clamp(20px, 4vw, 32px);
   /* Extra resting offset is outside the card’s transform transition. */
   --stub-rest-offset: clamp(12px, 2vw, 24px);
 }
 
-.stage-panel:not([data-facet="Self"]) .stage-item[data-offset="-1"] {
+.stage-panel .stage-item[data-offset="-1"] {
   translate: calc(-1 * var(--stub-rest-offset));
   transform: translateX(calc(-1 * var(--stub-spread))) scale(.97) rotate(-1.5deg);
 }
 
-.stage-panel:not([data-facet="Self"]) .stage-item[data-offset="1"] {
+.stage-panel .stage-item[data-offset="1"] {
   translate: var(--stub-rest-offset);
   transform: translateX(var(--stub-spread)) scale(.97) rotate(1.5deg);
 }
@@ -418,15 +410,11 @@
     transform: scale(.92);
   }
 
-  .stage-panel[data-facet="Music"] .stage-item[data-offset="0"].is-vinyl-centered {
-    transform: translateX(-24px) scale(.92);
-  }
-
-  .stage-panel:not([data-facet="Self"]) .stage-item[data-offset="-1"] {
+  .stage-panel .stage-item[data-offset="-1"] {
     transform: translateX(calc(-1 * var(--stub-spread))) scale(.89) rotate(-1.5deg);
   }
 
-  .stage-panel:not([data-facet="Self"]) .stage-item[data-offset="1"] {
+  .stage-panel .stage-item[data-offset="1"] {
     transform: translateX(var(--stub-spread)) scale(.89) rotate(1.5deg);
   }
 }
@@ -1391,60 +1379,193 @@
 }
 
 /* ==========================================================================
-   4. MUSIC — Square Vinyl Sleeve + Sliding Grooved Disc
+   4. MUSIC — Pure LP Cover + Top-Rising Vinyl + Liner-Notes Booklet
    ========================================================================== */
+
+.stage-panel[data-facet="Music"] .artifact-stage {
+  padding-top: 3.1rem;
+}
 
 .art-music {
   position: relative;
-  width: 244px;
-  height: 244px;
+  width: min(296px, 76vw);
+  height: min(296px, 76vw);
+}
+
+.art-vinyl-disc-wrap {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+  z-index: 1;
+  pointer-events: none;
+  transform: translateY(-14px);
+  transition: transform 560ms cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
 .art-vinyl-disc {
-  position: absolute;
-  top: 7px;
-  right: 7px;
-  width: 230px;
-  height: 230px;
+  position: relative;
+  width: 100%;
+  height: 100%;
   border-radius: 50%;
   background:
-    radial-gradient(circle at center, var(--accent) 0 15%, var(--ink) 15.5% 17%, transparent 17.5%),
-    repeating-radial-gradient(circle at center, var(--ink) 0 2px, var(--ink-soft) 2px 4px);
-  box-shadow: 0 12px 26px color-mix(in srgb, var(--ink) 28%, transparent);
-  transition: transform 0.65s cubic-bezier(0.22, 0.8, 0.26, 1);
+    conic-gradient(
+      from 28deg,
+      rgba(255, 255, 255, 0) 0deg,
+      rgba(255, 255, 255, 0.14) 24deg,
+      rgba(255, 255, 255, 0) 54deg,
+      rgba(255, 255, 255, 0) 180deg,
+      rgba(255, 255, 255, 0.12) 206deg,
+      rgba(255, 255, 255, 0) 236deg
+    ),
+    repeating-radial-gradient(circle at center, #18181a 0 2px, #252528 2px 4px);
+  box-shadow: 0 12px 24px color-mix(in srgb, var(--ink) 28%, transparent);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.art-vinyl-disc::after {
-  content: "";
-  width: 9px;
-  height: 9px;
+.art-vinyl-label {
+  width: 88px;
+  height: 88px;
   border-radius: 50%;
-  background: var(--paper);
+  background: radial-gradient(circle at center, var(--paper) 0 4.5px, #1b1b1d 5px 6px, var(--accent) 6.5px 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 10px;
 }
 
-.stage-item[data-offset="0"] .art-vinyl-disc {
-  transform: translateX(92px) rotate(24deg);
+.art-vinyl-label span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.48rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 250, 244, 0.88);
+}
+
+@keyframes vinylSpin {
+  to { transform: rotate(360deg); }
+}
+
+[data-desktop-preview] .stage-item[data-offset="0"]:is(:hover, :focus-visible) .art-vinyl-disc-wrap {
+  transform: translateY(-54px);
 }
 
 [data-desktop-preview] .stage-item[data-offset="0"]:is(:hover, :focus-visible) .art-vinyl-disc {
-  transform: translateX(104px) rotate(56deg);
+  animation: vinylSpin 9s linear infinite;
+}
+
+/* Folded LP Lyric & Liner-Notes Booklet */
+.art-vinyl-booklet {
+  position: absolute;
+  top: 11px;
+  left: 16px;
+  width: 220px;
+  height: 274px;
+  z-index: 2;
+  padding: 15px 15px 14px 19px;
+  background:
+    linear-gradient(to right, rgba(26, 26, 26, 0.08) 0%, transparent 10px),
+    #faf6ee;
+  border: 1px solid rgba(26, 26, 26, 0.22);
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--ink) 16%, transparent);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(0) rotate(0deg);
+  transition: transform 560ms cubic-bezier(0.22, 0.8, 0.24, 1), opacity 300ms ease;
+}
+
+[data-desktop-preview] .stage-item[data-offset="0"]:is(:hover, :focus-visible) .art-vinyl-booklet {
+  opacity: 1;
+  transform: translateX(284px) rotate(1.4deg);
+}
+
+.art-vinyl-booklet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.54rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 5px;
+}
+
+.art-vinyl-booklet-title {
+  margin-top: 8px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--ink);
+}
+
+.art-vinyl-booklet-artist {
+  margin-top: 2px;
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+.art-vinyl-booklet-meta {
+  margin-top: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.art-vinyl-review {
+  margin: 10px 0 0;
+  padding-top: 9px;
+  border-top: 1px dashed rgba(26, 26, 26, 0.2);
+  font: italic 0.78rem/1.48 var(--font-serif);
+  color: var(--ink-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.art-vinyl-review-credit {
+  font-style: normal;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  align-self: flex-end;
+}
+
+.art-vinyl-note {
+  margin: 8px 0 0;
+  padding-top: 7px;
+  border-top: 1px dashed rgba(26, 26, 26, 0.18);
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
 }
 
 .art-vinyl-sleeve {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   width: 100%;
   height: 100%;
   padding: 18px;
-  border: 1px solid rgba(26, 26, 26, 0.2);
+  border: 1px solid rgba(26, 26, 26, 0.22);
   box-shadow: 0 16px 32px color-mix(in srgb, var(--ink) 20%, transparent);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
+}
+
+.art-vinyl-sleeve.has-cover {
+  padding: 0;
 }
 
 .art-vinyl-sleeve img {
@@ -1453,6 +1574,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 
 .art-vinyl-top {
@@ -1483,67 +1605,184 @@
   color: rgba(26, 26, 26, 0.72);
 }
 
+/* Music Sheet-Score / Musical Staff Reader */
+.unfold-overlay[data-facet="Music"] .unfold-sheet {
+  background-color: #fbf7ef;
+  box-shadow:
+    inset 0 0 0 1px rgba(26, 26, 26, 0.1),
+    0 24px 54px color-mix(in srgb, var(--ink) 22%, transparent);
+}
+
+.unfold-overlay[data-facet="Music"] #unfold-kicker-text::after {
+  content: " / SCORE";
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.unfold-overlay[data-facet="Music"] .cinema-visual img {
+  max-height: min(32vh, 15.5rem);
+  border: 1px solid rgba(26, 26, 26, 0.16);
+  box-shadow: 0 10px 22px rgba(26, 26, 26, 0.16);
+}
+
+.unfold-overlay[data-facet="Music"] .music-staff-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 52px;
+  margin: 1.4rem 0 0.8rem;
+  overflow: visible;
+}
+
+.unfold-overlay[data-facet="Music"] .music-program {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 10px 12px;
+  margin-bottom: 1.25rem;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.unfold-overlay[data-facet="Music"] .music-program span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.unfold-overlay[data-facet="Music"] .music-program em {
+  font-style: normal;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.64rem;
+  color: var(--accent);
+}
+
+.unfold-overlay[data-facet="Music"] .music-passage {
+  position: relative;
+  margin: 0 0 1.15rem;
+  padding: 10px 0 10px 40px;
+  border-left: 1.5px solid rgba(26, 26, 26, 0.2);
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 4px,
+    color-mix(in srgb, var(--accent) 5%, transparent) 4px 5px,
+    transparent 5px 9px
+  ) left 8px / 24px 36px no-repeat;
+  font-size: 1.02rem;
+  line-height: 1.78;
+  color: var(--ink-soft);
+}
+
+.unfold-overlay[data-facet="Music"] .music-passage::before {
+  content: attr(data-note);
+  position: absolute;
+  left: 11px;
+  top: 10px;
+  font-size: 1.05rem;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.unfold-overlay[data-facet="Music"] .unfold-body p:first-of-type::first-letter {
+  float: none;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+}
+
+.unfold-overlay[data-facet="Music"] .music-staff-end {
+  width: 48px;
+  height: 14px;
+  margin: 1.4rem auto 0;
+  border-right: 4px solid var(--ink);
+  box-shadow: -4px 0 0 0 #fbf7ef, -5.5px 0 0 0 var(--ink);
+  opacity: 0.45;
+}
+
 /* ==========================================================================
-   5. GAME — Translucent Jewel Case & Spine Hinge
+   5. GAME — Full-Bleed Steelbook + Press Accolades Overlay
    ========================================================================== */
 
 .art-game {
   position: relative;
   width: 222px;
-  height: 298px;
-  padding: 8px 8px 10px 24px;
-  background: rgba(255, 255, 255, 0.56);
-  border: 1px solid rgba(26, 26, 26, 0.22);
-  border-radius: 5px;
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.75),
-    0 16px 30px color-mix(in srgb, var(--ink) 18%, transparent);
-  display: flex;
-  flex-direction: column;
+  height: 318px;
+  border-radius: 3px 7px 7px 3px;
   overflow: hidden;
+  background: #18171b;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 16px 32px color-mix(in srgb, var(--ink) 26%, transparent);
+  transition: transform 380ms cubic-bezier(0.22, 0.8, 0.24, 1), box-shadow 380ms ease;
 }
 
-/* Left clear plastic hinge strip */
-.art-game::before {
-  content: "";
+/* Machined gunmetal Steelbook spine hinge with dual hinge pins */
+.art-game-spine {
   position: absolute;
   top: 0;
   bottom: 0;
   left: 0;
-  width: 16px;
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(26, 26, 26, 0.08) 0,
-    rgba(26, 26, 26, 0.08) 2px,
-    rgba(255, 255, 255, 0.45) 2px,
-    rgba(255, 255, 255, 0.45) 6px
+  width: 13px;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    #121216 0%,
+    #3a3942 35%,
+    #1d1c22 68%,
+    #474650 86%,
+    rgba(0, 0, 0, 0.55) 100%
   );
-  border-right: 1px solid rgba(26, 26, 26, 0.16);
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.art-game-banner {
-  padding: 5px 9px;
-  background: var(--ink);
-  color: var(--paper);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.6rem;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  display: flex;
-  justify-content: space-between;
-  border-radius: 2px 2px 0 0;
+.art-game-spine::before,
+.art-game-spine::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  height: 28px;
+  border-radius: 1px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(24, 24, 28, 0.65) 50%,
+    rgba(255, 255, 255, 0.18) 100%
+  );
+  border: 1px solid rgba(0, 0, 0, 0.45);
+}
+
+.art-game-spine::before {
+  top: 28px;
+}
+
+.art-game-spine::after {
+  bottom: 28px;
 }
 
 .art-game-art {
-  position: relative;
-  flex: 1 1 auto;
-  padding: 14px;
-  border: 1px solid rgba(26, 26, 26, 0.12);
-  border-top: 0;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 18px 16px 18px 26px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-end;
   overflow: hidden;
+}
+
+/* Subtle diagonal metallic glint across cover */
+.art-game-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.18) 0%, transparent 36%, rgba(255, 255, 255, 0.08) 65%, transparent 100%);
+  pointer-events: none;
 }
 
 .art-game-art img {
@@ -1552,11 +1791,12 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
+  transition: transform 520ms cubic-bezier(0.22, 0.8, 0.24, 1), filter 420ms ease;
 }
 
 .art-game-title {
   position: relative;
-  margin-top: auto;
   font-size: 1.28rem;
   font-weight: 600;
   line-height: 1.18;
@@ -1570,14 +1810,208 @@
   color: rgba(26, 26, 26, 0.72);
 }
 
-.art-game-foot {
-  margin-top: 6px;
+/* In-place frosted obsidian press scores / golden laurel accolades curtain */
+.art-game-accolades {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding: 16px 10px 14px 20px;
+  background: linear-gradient(180deg, rgba(14, 13, 16, 0.74) 0%, rgba(14, 13, 16, 0.86) 100%);
+  backdrop-filter: blur(2.5px);
+  -webkit-backdrop-filter: blur(2.5px);
+  color: #f4ede2;
   display: flex;
+  flex-direction: column;
   justify-content: space-between;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 320ms cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+.art-game-accolades-title {
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.18;
+  color: #faf4ea;
+}
+
+.art-game-accolades-sub {
+  margin-top: 2px;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.62rem;
-  letter-spacing: 0.1em;
+  font-size: 0.52rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(244, 237, 226, 0.65);
+}
+
+.art-game-badges {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 4px;
+  margin: auto 0;
+}
+
+.art-game-badge {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 132 / 76;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  transform: scale(0.92);
+  transition: transform 360ms cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+[data-desktop-preview] .stage-item[data-offset="0"]:is(:hover, :focus-visible) .art-game-badge {
+  transform: scale(1);
+}
+
+[data-desktop-preview] .stage-item[data-offset="0"]:is(:hover, :focus-visible) .art-game-badge:nth-child(2) {
+  transition-delay: 40ms;
+}
+
+[data-desktop-preview] .stage-item[data-offset="0"]:is(:hover, :focus-visible) .art-game-badge:nth-child(3) {
+  transition-delay: 90ms;
+}
+
+[data-desktop-preview] .stage-item[data-offset="0"]:is(:hover, :focus-visible) .art-game-badge:nth-child(4) {
+  transition-delay: 140ms;
+}
+
+.art-game-laurel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #d9b66c;
+  filter: drop-shadow(0 1px 6px rgba(229, 200, 139, 0.34));
+  pointer-events: none;
+}
+
+.art-game-badge-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  max-width: 62%;
+  text-align: center;
+  padding-bottom: 2px;
+}
+
+.art-game-badge-score {
+  font: 600 0.84rem/1 var(--font-serif);
+  color: #f5dfaa;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7);
+}
+
+.art-game-badge-outlet {
+  font: 600 0.37rem/1.15 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(246, 238, 224, 0.88);
+}
+
+.art-game-accolades-foot {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.5rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(244, 237, 226, 0.52);
+  text-align: center;
+}
+
+[data-desktop-preview] .stage-item[data-offset="0"]:is(:hover, :focus-visible) .art-game {
+  transform: perspective(900px) rotateY(-4deg) translateY(-4px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    10px 20px 36px color-mix(in srgb, var(--ink) 32%, transparent);
+}
+
+[data-desktop-preview] .stage-item[data-offset="0"]:is(:hover, :focus-visible) .art-game-art img {
+  transform: scale(1.04);
+  filter: brightness(0.72);
+}
+
+[data-desktop-preview] .stage-item[data-offset="0"]:is(:hover, :focus-visible) .art-game-accolades {
+  opacity: 1;
+}
+
+/* Game Codex Reader Modal */
+.unfold-overlay[data-facet="Game"] #unfold-kicker-text::after {
+  content: " / CODEX";
   color: var(--muted);
+  font-weight: 400;
+}
+
+.unfold-overlay[data-facet="Game"] .cinema-visual img {
+  max-height: min(34vh, 17rem);
+  border-radius: 3px;
+  box-shadow: 0 10px 24px rgba(26, 26, 26, 0.22);
+}
+
+.unfold-overlay[data-facet="Game"] .game-codex-bar {
+  margin: 1.35rem 0 0;
+  padding: 8px 12px;
+  border: 1px solid rgba(26, 26, 26, 0.2);
+  background: rgba(26, 26, 26, 0.03);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font: 0.68rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.unfold-overlay[data-facet="Game"] .game-codex-bar span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.unfold-overlay[data-facet="Game"] .game-codex-bar em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.unfold-overlay[data-facet="Game"] .game-codex-accolades {
+  margin: 1.1rem 0 1.4rem;
+  padding: 16px 14px;
+  background: #18171c;
+  border-radius: 3px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.unfold-overlay[data-facet="Game"] .game-codex-accolades .art-game-badge {
+  transform: none;
+}
+
+.unfold-overlay[data-facet="Game"] .game-codex-accolades .art-game-badge-score {
+  font-size: 1.04rem;
+}
+
+.unfold-overlay[data-facet="Game"] .game-codex-accolades .art-game-badge-outlet {
+  font-size: 0.44rem;
+}
+
+@media (max-width: 600px) {
+  .unfold-overlay[data-facet="Game"] .game-codex-accolades {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.unfold-overlay[data-facet="Game"] .unfold-body p:first-of-type::first-letter {
+  float: none;
+  font: inherit;
+  color: inherit;
+  padding: 0;
 }
 
 /* ---------- Mobile Tuning ---------- */
@@ -1622,9 +2056,6 @@
   .artifact-stage {
     min-height: 360px;
   }
-  .stage-item[data-offset="0"].is-vinyl-centered {
-    transform: translate(calc(-50% - 22px), -50%) scale(0.92);
-  }
   .stage-item[data-offset="0"] {
     transform: translate(-50%, -50%) scale(0.92);
   }
@@ -1641,12 +2072,10 @@
     opacity: 0;
     pointer-events: none;
   }
-  .stage-item[data-offset="0"] .art-vinyl-disc {
-    transform: translateX(64px) rotate(24deg);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .art-postcard-inner,
   .ticket-slot,
   .ticket-slip,
   .ticket-stub,
@@ -1659,8 +2088,18 @@
   .art-book-leaf,
   .art-book-bookmark,
   .art-book-pages,
-  .art-vinyl-disc {
+  .art-music,
+  .art-vinyl-disc-wrap,
+  .art-vinyl-booklet,
+  .art-game,
+  .art-game-art img,
+  .art-game-accolades,
+  .art-game-badge {
     transition: none !important;
+  }
+
+  .art-vinyl-disc {
+    animation: none !important;
   }
 
   .art-drawn-color {

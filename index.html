@@ -805,8 +805,71 @@
       text-underline-offset: .14em;
     }
 
+    .unfold-overlay[data-facet="CV"] {
+      padding: clamp(0.85rem, 2.6vw, 1.8rem);
+    }
+    .unfold-overlay[data-facet="CV"] .unfold-sheet {
+      max-width: 56rem;
+      padding: clamp(1rem, 2.2vw, 1.45rem) clamp(1.1rem, 2.6vw, 1.75rem);
+      background-image: none;
+      border-radius: 6px;
+      transform: translateY(14px) scale(0.97);
+    }
+    .unfold-overlay[data-facet="CV"].is-open .unfold-sheet {
+      transform: none;
+    }
+    .unfold-overlay[data-facet="CV"] .unfold-topbar {
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.75rem;
+    }
+    .unfold-overlay[data-facet="CV"] .unfold-title {
+      display: none;
+    }
+    .unfold-overlay[data-facet="CV"] .unfold-actions {
+      gap: 0.65rem;
+    }
+    .unfold-overlay[data-facet="CV"] #unfold-standalone.is-cv-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.26rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.84rem;
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+    }
+    .unfold-overlay[data-facet="CV"] #unfold-standalone.is-cv-download:hover {
+      opacity: 0.86;
+    }
+    .unfold-overlay[data-facet="CV"] .unfold-body p::first-letter {
+      float: none;
+      font: inherit;
+      padding: 0;
+    }
+    .cv-peek-frame {
+      display: block;
+      width: 100%;
+      height: min(78vh, 860px);
+      border: 1px solid var(--rule-strong);
+      border-radius: 4px;
+      background: #fff;
+    }
+    .cv-peek-fallback {
+      margin: 0.65rem 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: right;
+    }
+    @media (max-width: 640px) {
+      .cv-peek-frame { height: 68vh; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .exp-grid .placard::after { transition: none; }
+      .unfold-overlay[data-facet="CV"] .unfold-sheet { transition: none; }
     }
 
     .experience-heading {
@@ -1038,12 +1101,14 @@
     @media (max-width: 760px) {
       .board-intro {
         grid-template-columns: 1fr;
-        gap: 0;
+        gap: 16px;
         margin: -6px 0 22px;
       }
 
       .board-motif {
-        display: none;
+        justify-self: center;
+        width: min(216px, 100%);
+        height: 78px;
       }
     }
 
@@ -1110,7 +1175,7 @@
               <span class="sep" aria-hidden="true">·</span>
               <a href="https://www.linkedin.com/in/upup-ashton-wang/" target="_blank" rel="noopener">LinkedIn</a>
               <span class="sep" aria-hidden="true">·</span>
-              <a href="./assets/cv.pdf" target="_blank" rel="noopener">CV</a>
+              <a href="./assets/cv.pdf" target="_blank" rel="noopener" id="cv-peek-trigger">CV</a>
             </div>
           </div>
         </div>
@@ -1772,26 +1837,79 @@
           ${credit ? `<span class="review-credit">${source}</span>` : ""}`;
       }
 
+      function renderLaurelBadge(b) {
+        const branch = `
+          <path d="M 36 68 C 12 58, 6 34, 20 10" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+          <ellipse cx="25" cy="62" rx="4.8" ry="1.8" transform="rotate(26 25 62)" />
+          <ellipse cx="17" cy="54" rx="4.9" ry="1.8" transform="rotate(42 17 54)" />
+          <ellipse cx="12" cy="43" rx="4.9" ry="1.8" transform="rotate(64 12 43)" />
+          <ellipse cx="10" cy="31" rx="4.8" ry="1.8" transform="rotate(84 10 31)" />
+          <ellipse cx="13" cy="20" rx="4.6" ry="1.7" transform="rotate(108 13 20)" />
+          <ellipse cx="19" cy="11" rx="4.2" ry="1.6" transform="rotate(134 19 11)" />
+          <ellipse cx="30" cy="57" rx="4.0" ry="1.6" transform="rotate(-16 30 57)" />
+          <ellipse cx="22" cy="48" rx="4.0" ry="1.6" transform="rotate(4 22 48)" />
+          <ellipse cx="18" cy="37" rx="4.0" ry="1.6" transform="rotate(24 18 37)" />
+          <ellipse cx="18" cy="26" rx="3.9" ry="1.5" transform="rotate(46 18 26)" />
+          <ellipse cx="22" cy="17" rx="3.6" ry="1.5" transform="rotate(70 22 17)" />
+        `;
+        return `
+          <div class="art-game-badge">
+            <svg class="art-game-laurel" viewBox="0 0 132 76" aria-hidden="true">
+              <g fill="currentColor">${branch}</g>
+              <g fill="currentColor" transform="translate(132 0) scale(-1 1)">${branch}</g>
+            </svg>
+            <div class="art-game-badge-inner">
+              <span class="art-game-badge-score">${escapeHtml(b.score)}</span>
+              <span class="art-game-badge-outlet">${escapeHtml(b.outlet)}</span>
+            </div>
+          </div>
+        `;
+      }
+
       // ---------- Tactile Artifacts ----------
       function buildArtifactHtml(item, idx) {
         const code = String(idx + 1).padStart(2, "0");
         if (item.facet === "Self") {
           const resolvedSelfCover = resolveSelfhoodPath(item.cover);
-          const envArtUrl = resolvedSelfCover
-            ? new URL(resolvedSelfCover, document.baseURI).href
-            : "";
-          const envArtStyle = envArtUrl
-            ? ` style="--env-art: url('${escapeHtml(envArtUrl)}')"`
+          const selfPlateImg = resolvedSelfCover
+            ? `<img src="${escapeHtml(resolvedSelfCover)}" alt="${escapeHtml(item.title)}" loading="lazy" />`
             : "";
           return `
-            <div class="artifact art-envelope${envArtUrl ? " has-art" : ""}"${envArtStyle} aria-hidden="true">
-              <div class="env-back"></div>
-              <div class="env-insert">
-                <p class="env-opening">${escapeHtml(item.opening || item.paragraphs?.[0] || "")}</p>
+            <div class="artifact art-postcard" aria-hidden="true">
+              <div class="art-postcard-inner">
+                <div class="art-postcard-face art-postcard-front">
+                  <div class="art-postcard-plate" style="--cover-tint:${escapeHtml(item.tint || "var(--paper-deep)")}">${selfPlateImg}</div>
+                  <div class="art-postcard-caption">
+                    <div class="art-postcard-title">${escapeHtml(item.title)}</div>
+                    ${item.artCredit ? `<div class="art-postcard-credit">${escapeHtml(item.artCredit)}</div>` : ""}
+                  </div>
+                </div>
+                <div class="art-postcard-face art-postcard-back">
+                  <div class="postcard-back-top">
+                    <span class="postcard-kicker">ASYNC POSTCARD</span>
+                    <div class="postcard-stamp-wrap">
+                      <svg class="postcard-postmark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.3">
+                        <circle cx="32" cy="32" r="24" stroke-dasharray="3 2" />
+                        <circle cx="32" cy="32" r="15" />
+                        <path d="M 8 28 Q 22 24, 34 28 T 58 28" />
+                        <path d="M 8 36 Q 22 32, 34 36 T 58 36" />
+                      </svg>
+                      <div class="postcard-stamp">α</div>
+                    </div>
+                  </div>
+                  <div class="postcard-split">
+                    <p class="postcard-msg">${escapeHtml(item.opening || item.paragraphs?.[0] || "")}</p>
+                    <div class="postcard-divider"></div>
+                    <div class="postcard-addr">
+                      <span class="postcard-airmail">VIA ASYNC</span>
+                      <div class="postcard-addr-row"><span>To:</span> A quiet reader</div>
+                      <div class="postcard-addr-row"><span>From:</span> ${escapeHtml(item.creator || "Upup")}</div>
+                      <div class="postcard-addr-row">Los Angeles</div>
+                      <div class="postcard-addr-to">${escapeHtml(item.year || "")}</div>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="env-pocket"></div>
-              <div class="env-face-title">${escapeHtml(item.title)}</div>
-              <div class="env-flap"></div>
             </div>
           `;
         }
@@ -1909,10 +2027,29 @@
         }
 
         if (item.facet === "Music") {
+          const review = item.musicReview;
+          const reviewCredit = review ? [review.author, review.publication].filter(Boolean).join(", ") : "";
+          const bookletBody = review?.text
+            ? `<blockquote class="art-vinyl-review">“${escapeHtml(review.text)}”${reviewCredit ? `<cite class="art-vinyl-review-credit">— ${escapeHtml(reviewCredit)}</cite>` : ""}</blockquote>`
+            : `<p class="art-vinyl-note">${escapeHtml(item.excerpt || "")}</p>`;
           return `
             <div class="artifact art-music">
-              <div class="art-vinyl-disc" aria-hidden="true"></div>
-              <div class="art-vinyl-sleeve" style="--cover-tint:${escapeHtml(item.tint || "var(--paper-deep)")}">
+              <div class="art-vinyl-disc-wrap" aria-hidden="true">
+                <div class="art-vinyl-disc">
+                  <div class="art-vinyl-label"><span>33⅓</span></div>
+                </div>
+              </div>
+              <div class="art-vinyl-booklet" aria-hidden="true">
+                <div class="art-vinyl-booklet-head">
+                  <span>LINER NOTES</span>
+                  <span>${escapeHtml(item.year)}</span>
+                </div>
+                <div class="art-vinyl-booklet-title">${escapeHtml(item.subject)}</div>
+                <div class="art-vinyl-booklet-artist">${escapeHtml(item.creator)}</div>
+                ${item.label || item.genre ? `<div class="art-vinyl-booklet-meta">${escapeHtml([item.label, item.genre].filter(Boolean).join(" · "))}</div>` : ""}
+                ${bookletBody}
+              </div>
+              <div class="art-vinyl-sleeve${coverImg ? " has-cover" : ""}" style="--cover-tint:${escapeHtml(item.tint || "var(--paper-deep)")}">
                 ${coverImg}
                 ${!coverImg ? `
                   <div class="art-vinyl-top"><span>LP · ${code}</span><span>${escapeHtml(item.year)}</span></div>
@@ -1927,12 +2064,10 @@
         }
 
         // Game
+        const badgesHtml = (item.accolades || []).slice(0, 4).map(renderLaurelBadge).join("");
         return `
           <div class="artifact art-game">
-            <div class="art-game-banner">
-              <span>GAME · ${code}</span>
-              <span>${escapeHtml(item.year)}</span>
-            </div>
+            <div class="art-game-spine" aria-hidden="true"></div>
             <div class="art-game-art" style="--cover-tint:${escapeHtml(item.tint || "var(--paper-deep)")}">
               ${coverImg}
               ${!coverImg ? `
@@ -1940,9 +2075,13 @@
                 <div class="art-game-dev">${escapeHtml(item.creator)}</div>
               ` : ""}
             </div>
-            <div class="art-game-foot">
-              <span>${escapeHtml(item.creator)}</span>
-              <span>ESSAY</span>
+            <div class="art-game-accolades" aria-hidden="true">
+              <div class="art-game-accolades-head">
+                <div class="art-game-accolades-title">${escapeHtml(item.subject)}</div>
+                <div class="art-game-accolades-sub">${escapeHtml([item.creator, item.year].filter(Boolean).join(" · "))}</div>
+              </div>
+              <div class="art-game-badges">${badgesHtml}</div>
+              <div class="art-game-accolades-foot">${escapeHtml([item.genre, item.platform].filter(Boolean).join(" · "))}</div>
             </div>
           </div>
         `;
@@ -2010,8 +2149,7 @@
           if (offset > items.length / 2) offset -= items.length;
           if (offset < -items.length / 2) offset += items.length;
           node.tabIndex = offset === 0 ? 0 : -1;
-          node.setAttribute("aria-label", (offset === 0 ? "Open " : "Select ") + (items[idx].facet === "Cinema" || items[idx].facet === "Drawn" || items[idx].facet === "Book" ? items[idx].subject : items[idx].title));
-          node.classList.toggle("is-vinyl-centered", items[idx].facet === "Music" && offset === 0);
+          node.setAttribute("aria-label", (offset === 0 ? "Open " : "Select ") + (items[idx].facet === "Cinema" || items[idx].facet === "Drawn" || items[idx].facet === "Book" || items[idx].facet === "Music" || items[idx].facet === "Game" ? items[idx].subject : items[idx].title));
           if (Math.abs(offset) <= 3) {
             delete node.dataset.hidden;
             node.dataset.offset = String(offset);
@@ -2125,8 +2263,41 @@
       let readerTrigger;
       let closeTimer;
 
+      function resetStandaloneLink() {
+        unfoldStandalone.textContent = "Standalone page ↗";
+        unfoldStandalone.removeAttribute("target");
+        unfoldStandalone.removeAttribute("rel");
+        unfoldStandalone.classList.remove("is-cv-download");
+      }
+
+      const cvTrigger = document.getElementById("cv-peek-trigger");
+      if (cvTrigger) {
+        cvTrigger.addEventListener("click", (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          e.preventDefault();
+          unfoldOverlay.dataset.facet = "CV";
+          delete unfoldOverlay.dataset.bookForm;
+          unfoldKickerText.textContent = "Curriculum Vitae";
+          unfoldTitle.textContent = "Curriculum Vitae";
+          unfoldMeta.hidden = true;
+          unfoldMeta.textContent = "";
+          unfoldStandalone.href = "./assets/cv.pdf";
+          unfoldStandalone.target = "_blank";
+          unfoldStandalone.rel = "noopener";
+          unfoldStandalone.textContent = "Download PDF ↗";
+          unfoldStandalone.classList.add("is-cv-download");
+          unfoldStandalone.hidden = false;
+          cinemaVisual.replaceChildren();
+          cinemaReview.hidden = true;
+          cinemaReview.replaceChildren();
+          unfoldBody.innerHTML = '<iframe class="cv-peek-frame" src="./assets/cv.pdf#toolbar=0&navpanes=0&scrollbar=0&view=FitH" title="Curriculum Vitae PDF preview"></iframe><p class="cv-peek-fallback">Preview not showing? <a href="./assets/cv.pdf" target="_blank" rel="noopener">Open or download PDF ↗</a></p>';
+          showSheet(cvTrigger);
+        });
+      }
+
       document.querySelectorAll(".experience-open").forEach((button) => {
         button.addEventListener("click", () => {
+          resetStandaloneLink();
           const card = button.closest(".placard");
           const pillar = card.querySelector(".card-pillar")?.textContent.trim();
           const role = card.querySelector(".placard-role")?.textContent.trim();
@@ -2168,6 +2339,7 @@
 
       function openEssay(item, trigger) {
         if (!item) return;
+        resetStandaloneLink();
         unfoldOverlay.dataset.facet = item.facet;
         if (item.facet === "Book" && item.bookForm) {
           unfoldOverlay.dataset.bookForm = item.bookForm;
@@ -2178,7 +2350,7 @@
         unfoldTitle.textContent = item.title;
         unfoldMeta.hidden = item.facet === "Self";
         const credits = [item.subject, [item.creator, item.year && `(${item.year})`].filter(Boolean).join(" ")];
-        if (item.facet !== "Cinema" && item.facet !== "Drawn" && item.facet !== "Book") credits.push(item.date);
+        if (item.facet !== "Cinema" && item.facet !== "Drawn" && item.facet !== "Book" && item.facet !== "Music" && item.facet !== "Game") credits.push(item.date);
         unfoldMeta.textContent = unfoldMeta.hidden ? "" : credits.filter(Boolean).join(" · ");
         const readerNote = item.facet === "Cinema"
           ? item.ticketReview
@@ -2186,7 +2358,7 @@
         cinemaReview.hidden = !readerNote?.text;
         cinemaReview.innerHTML = cinemaReview.hidden ? "" : reviewHtml(readerNote, true);
         cinemaVisual.replaceChildren();
-        if ((item.facet === "Self" || item.facet === "Cinema" || item.facet === "Drawn" || item.facet === "Book") && (item.still || item.cover)) {
+        if ((item.facet === "Self" || item.facet === "Cinema" || item.facet === "Drawn" || item.facet === "Book" || item.facet === "Music" || item.facet === "Game") && (item.still || item.cover)) {
           const image = new Image();
           image.alt = item.still ? (item.stillAlt || `Still from ${item.subject}`) : `${item.subject} visual`;
           image.src = resolveSelfhoodPath(item.still || item.cover);
@@ -2214,6 +2386,61 @@
               </div>
             `;
           }).join("");
+        } else if (item.facet === "Music") {
+          const notes = ["♩", "♪", "♫", "♬"];
+          const staffSvg = `
+            <svg class="music-staff-banner" viewBox="0 0 560 46" aria-hidden="true">
+              <g stroke="var(--rule-strong)" stroke-width="1">
+                <line x1="0" y1="10" x2="560" y2="10" />
+                <line x1="0" y1="17" x2="560" y2="17" />
+                <line x1="0" y1="24" x2="560" y2="24" />
+                <line x1="0" y1="31" x2="560" y2="31" />
+                <line x1="0" y1="38" x2="560" y2="38" />
+                <line x1="1" y1="10" x2="1" y2="38" />
+                <line x1="184" y1="10" x2="184" y2="38" opacity="0.55" />
+                <line x1="376" y1="10" x2="376" y2="38" opacity="0.55" />
+                <line x1="554" y1="10" x2="554" y2="38" />
+                <line x1="558.5" y1="10" x2="558.5" y2="38" stroke-width="2.5" />
+              </g>
+              <text x="10" y="34" font-size="30" fill="var(--accent)" font-family="serif">𝄞</text>
+              <g fill="var(--accent)" stroke="var(--accent)" stroke-width="1.3">
+                <ellipse cx="92" cy="31" rx="4.2" ry="3" transform="rotate(-18 92 31)" stroke="none" />
+                <line x1="95.8" y1="30" x2="95.8" y2="11" />
+                <ellipse cx="140" cy="24" rx="4.2" ry="3" transform="rotate(-18 140 24)" stroke="none" />
+                <line x1="143.8" y1="23" x2="143.8" y2="5" />
+                <ellipse cx="236" cy="20.5" rx="4.2" ry="3" transform="rotate(-18 236 20.5)" stroke="none" />
+                <line x1="239.8" y1="19.5" x2="239.8" y2="4" />
+                <ellipse cx="282" cy="17" rx="4.2" ry="3" transform="rotate(-18 282 17)" stroke="none" />
+                <line x1="285.8" y1="16" x2="285.8" y2="2" />
+                <line x1="239.8" y1="4" x2="285.8" y2="2" stroke-width="2.4" />
+                <ellipse cx="332" cy="27.5" rx="4.2" ry="3" transform="rotate(-18 332 27.5)" stroke="none" />
+                <line x1="335.8" y1="26.5" x2="335.8" y2="8" />
+                <ellipse cx="432" cy="17" rx="4.2" ry="3" transform="rotate(-18 432 17)" stroke="none" />
+                <line x1="435.8" y1="16" x2="435.8" y2="33" />
+                <ellipse cx="496" cy="24" rx="4.2" ry="3" transform="rotate(-18 496 24)" stroke="none" />
+                <line x1="499.8" y1="23" x2="499.8" y2="5" />
+              </g>
+            </svg>`;
+          const trackStrip = item.tracks?.length
+            ? `<div class="music-program">${item.tracks.map((t, i) => `<span><em>${String(i + 1).padStart(2, "0")}</em>${escapeHtml(t)}</span>`).join("")}</div>`
+            : "";
+          const passages = item.paragraphs.map((p, idx) =>
+            `<p class="music-passage" data-note="${notes[idx % notes.length]}">${escapeHtml(p)}</p>`
+          ).join("");
+          unfoldBody.innerHTML = `${staffSvg}${trackStrip}${passages}<div class="music-staff-end" aria-hidden="true"></div>`;
+        } else if (item.facet === "Game") {
+          const specs = [
+            item.creator && `<span><em>DEV</em>${escapeHtml(item.creator)}</span>`,
+            item.setting && `<span><em>LOC</em>${escapeHtml(item.setting)}</span>`,
+            item.genre && `<span><em>GENRE</em>${escapeHtml(item.genre)}</span>`,
+            item.year && `<span><em>YEAR</em>${escapeHtml(item.year)}</span>`
+          ].filter(Boolean).join("");
+          const codexBar = specs ? `<div class="game-codex-bar">${specs}</div>` : "";
+          const codexAccolades = item.accolades?.length
+            ? `<div class="game-codex-accolades">${item.accolades.map(renderLaurelBadge).join("")}</div>`
+            : "";
+          const bodyParas = item.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
+          unfoldBody.innerHTML = `${codexBar}${codexAccolades}${bodyParas}`;
         } else {
           unfoldBody.innerHTML = item.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("");
         }
@@ -2243,6 +2470,9 @@
         unfoldOverlay.classList.remove("is-open");
         closeTimer = setTimeout(() => {
           if (!unfoldOverlay.classList.contains("is-open")) {
+            if (unfoldOverlay.dataset.facet === "CV") {
+              unfoldBody.replaceChildren();
+            }
             unfoldOverlay.hidden = true;
             pageShell.inert = false;
             document.documentElement.classList.remove("reader-open");
