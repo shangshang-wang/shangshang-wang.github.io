@@ -562,5 +562,34 @@ window.ESSAYS_DATA = [
       "Before Death Stranding, few blockbuster games dared to make ankle-twist balance, worn boots, and crossing a freezing river the core drama of an open world. You spend twenty quiet minutes stumbling across basalt cliffs alone—and then, cresting a ridge just as your stamina blinks red, you spot a climbing anchor or a sheltered generator planted there by another player whose name you will never know.",
       "Death Stranding 2: On the Beach expands that strange intimacy across wider terrain and louder confrontations without losing its heart: every rope, zip-line, and highway paver is still a quiet promise to the person walking ten minutes behind you. Kojima’s worlds can be extravagant and surreal, yet the memory that outlasts every cutscene is hitting “Like” beside a muddy ladder someone left across a chasm you could never have crossed alone."
     ]
+  },
+  {
+    id: "essay-lies-of-p",
+    addedOn: "2026-12-12",
+    facet: "Game",
+    type: "",
+    genre: "Action RPG",
+    platform: "PC / Console",
+    setting: "Krat · Hotel Krat",
+    title: "A Kindness Told as a Lie",
+    subject: "Lies of P",
+    creator: "Round8 Studio",
+    year: "2023",
+    date: "Essay Draft · Game",
+    accolades: [
+      { outlet: "METACRITIC", score: "82/100" },
+      { outlet: "IGN", score: "8/10" },
+      { outlet: "GAMESPOT", score: "8/10" },
+      { outlet: "STEAM", score: "92%+" }
+    ],
+    workIntro: "In rain-slicked Belle Époque Krat, a puppet wakes amidst a citywide frenzy and discovers that becoming human begins with learning when to lie.",
+    excerpt: "Clockwork streets, vinyl records at Hotel Krat, and the mercy hidden inside a lie.",
+    tint: "#cbc5bd",
+    cover: "./posters/game-lies-of-p.jpg",
+    standalone: "",
+    paragraphs: [
+      "What pulls you through Krat is not merely its Belle Époque stonework or the crisp clang of a timed perfect guard, but how naturally the mechanical craft serves its fairy tale. Every cobbled boulevard feels wound tight like a pocket watch about to snap, and assembling your own blade and hilt gives combat the tactile focus of tuning an instrument between boss fights.",
+      "The quiet surprise is how Lies of P handles its title mechanic. Lying here is rarely selfish: more often you bend the truth to spare a grieving mother or let a dying puppet believe it was loved, then return to Hotel Krat to drop a newfound vinyl record onto the turntable. As the needle settles and your puppet’s chest begins to warm, humanity arrives less as a moral scorecard than as mercy."
+    ]
   }
 ];
